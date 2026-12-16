@@ -1294,6 +1294,153 @@ body{
   .speciesInfo small{font-size:10px}
 }
 
+
+/* ===== Full-screen garden view for touch devices and small screens ===== */
+.gardenZoomModal{
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  display:none;
+  flex-direction:column;
+  width:100%;
+  height:100dvh;
+  overflow:hidden;
+  background:linear-gradient(180deg,#dff1e9 0%,#cfe8dd 100%);
+  padding:0;
+}
+.gardenZoomModal.show{display:flex}
+.gardenZoomHeader{
+  flex:0 0 auto;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:calc(7px + env(safe-area-inset-top)) 14px 7px;
+  color:#48684d;
+  background:rgba(255,250,235,.96);
+  border-bottom:1px solid #d6e3d1;
+}
+.gardenZoomHeader strong{font-size:17px}
+.gardenZoomClose{
+  border:0;
+  border-radius:999px;
+  padding:9px 15px;
+  background:#5e8d65;
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+}
+.gardenZoomStage{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:none;
+  background:linear-gradient(180deg,#c4e7ed 0%,#d8eee1 100%);
+}
+.gardenZoomModal .forestScene.gardenZoomScene{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(calc(100vw - 24px),calc(100dvh - 205px))!important;
+  height:min(calc(100vw - 24px),calc(100dvh - 205px))!important;
+  min-height:0!important;
+  aspect-ratio:1/1!important;
+  margin:0!important;
+  border-radius:26px!important;
+  transform:translate(calc(-50% + var(--garden-pan-x,0px)),calc(-50% + var(--garden-pan-y,0px))) scale(var(--garden-zoom,1))!important;
+  transform-origin:center center!important;
+  will-change:transform;
+}
+.gardenZoomPanel{
+  flex:0 0 auto;
+  max-height:36dvh;
+  overflow-y:auto;
+  padding:8px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,250,235,.97);
+  border-top:1px solid #d6e3d1;
+}
+.gardenZoomScaleControls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:42px;
+  margin-bottom:5px;
+  color:#5e7459;
+  font-size:13px;
+  font-weight:800;
+}
+.gardenZoomScaleControls button{
+  min-width:38px;
+  min-height:34px;
+  padding:5px 11px;
+  border:1px solid #cbdcc5;
+  border-radius:11px;
+  background:#edf5e7;
+  color:#4f7652;
+  font-size:18px;
+  font-weight:900;
+}
+.gardenZoomScaleControls #gardenZoomFit{font-size:12px}
+.gardenZoomScaleControls strong{min-width:43px;text-align:center}
+.gardenZoomPanel .forestToolbar{
+  margin:0!important;
+  padding:2px 0!important;
+  background:transparent!important;
+  justify-content:center;
+}
+.gardenZoomPanel .forestToolbar .tools{
+  justify-content:center;
+  width:100%;
+}
+.gardenZoomPanel .forestToolbar .forestHint,
+.gardenZoomPanel #openGardenZoom{display:none!important}
+.gardenZoomPanel .treeSizeTools{
+  margin:4px 0 0!important;
+  padding:6px 8px!important;
+  justify-content:center;
+  background:#f0f5e9!important;
+}
+.gardenZoomPanel .treeSizeTools span{
+  flex-basis:100%;
+  text-align:center;
+  margin:0;
+  font-size:12px;
+}
+.gardenZoomPanel .treeSizeTools .tool{
+  min-height:34px;
+  padding:6px 12px;
+}
+.gardenZoomTip{
+  margin:5px 0 0;
+  text-align:center;
+  color:#7c846f;
+  font-size:10px;
+  line-height:1.35;
+}
+.forestScenePlaceholder{display:none!important}
+@media(max-width:760px){
+  .forestToolbar #openGardenZoom{display:inline-flex;align-items:center;justify-content:center}
+  .gardenZoomPanel{max-height:38dvh;padding-left:8px;padding-right:8px}
+  .gardenZoomPanel .forestToolbar .tools{gap:5px}
+  .gardenZoomPanel .forestToolbar .tool{padding:7px 9px;font-size:11px}
+  .gardenZoomPanel .treeSizeTools{gap:5px}
+  .gardenZoomPanel .treeSizeTools .tool{font-size:12px}
+  .gardenZoomTip{font-size:10px}
+}
+@media(min-width:761px){
+  .gardenZoomModal .forestScene.gardenZoomScene{
+    width:min( min(78vw,720px),calc(100dvh - 220px))!important;
+    height:min( min(78vw,720px),calc(100dvh - 220px))!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1357,6 +1504,7 @@ body{
       <button class="tool active" id="dragToggle">✋ 정원 배치</button>
       <button class="tool" id="autoArrange">↺ 정원 정돈</button>
       <button class="tool" id="nudgeBtn">⌨ 미세 조정</button>
+      <button class="tool" id="openGardenZoom" type="button">⛶ 정원 크게 보기</button>
     </div>
     <div class="forestHint">나무와 장식을 섬 위에 끌어 놓아 나만의 정원을 만들어보세요.</div>
   </div>
@@ -1368,6 +1516,26 @@ body{
   </div>
   <div class="forestScene" id="forestScene"></div>
 </section>
+
+<div class="gardenZoomModal" id="gardenZoomModal" aria-label="정원 크게 보기">
+  <div class="gardenZoomHeader">
+    <strong>🌷 내 정원</strong>
+    <button type="button" class="gardenZoomClose" id="closeGardenZoom">닫기 ✕</button>
+  </div>
+  <div class="gardenZoomStage" id="gardenZoomStage"></div>
+  <div class="gardenZoomPanel">
+    <div class="gardenZoomScaleControls">
+      <span>정원 확대</span>
+      <button type="button" id="gardenZoomOut" aria-label="정원 축소">−</button>
+      <strong id="gardenZoomLevel">100%</strong>
+      <button type="button" id="gardenZoomIn" aria-label="정원 확대">＋</button>
+      <button type="button" id="gardenZoomFit">맞춤</button>
+    </div>
+    <div id="gardenZoomToolbarSlot"></div>
+    <div id="gardenZoomSizeSlot"></div>
+    <p class="gardenZoomTip">나무를 눌러 선택한 뒤 크기를 바꾸거나, 빈 공간을 끌어 정원을 둘러보세요.</p>
+  </div>
+</div>
 
 <section class="primaryLifeSection">
   <button class="primaryLifeBtn" id="lifeBtn" type="button">
@@ -2703,6 +2871,119 @@ function saveGardenName(){
   toast("정원 이름을 저장했어요.");
   saveBrowserState(false);
 }
+
+/* Full-screen garden view: move the existing scene and controls so all existing
+   drag, selection, tree-size and save behavior continues to work unchanged. */
+let gardenZoomLevel=1;
+let gardenZoomPanX=0;
+let gardenZoomPanY=0;
+let gardenZoomHomes=null;
+let gardenZoomPanPointer=null;
+function applyGardenZoom(){
+  const scene=$("forestScene");
+  if(!scene)return;
+  scene.style.setProperty("--garden-zoom",String(gardenZoomLevel));
+  scene.style.setProperty("--garden-pan-x",gardenZoomPanX+"px");
+  scene.style.setProperty("--garden-pan-y",gardenZoomPanY+"px");
+  const label=$("gardenZoomLevel");
+  if(label)label.textContent=Math.round(gardenZoomLevel*100)+"%";
+}
+function setGardenZoom(next){
+  const previous=gardenZoomLevel;
+  gardenZoomLevel=clamp(next,1,1.6);
+  if(gardenZoomLevel===1){gardenZoomPanX=0;gardenZoomPanY=0;}
+  else if(gardenZoomLevel>previous){
+    gardenZoomPanX*=gardenZoomLevel/previous;
+    gardenZoomPanY*=gardenZoomLevel/previous;
+  }
+  applyGardenZoom();
+}
+function openGardenZoom(){
+  const modal=$("gardenZoomModal");
+  if(!modal||modal.classList.contains("show"))return;
+  const scene=$("forestScene");
+  const toolbar=document.querySelector(".forestToolbar");
+  const sizeTools=document.querySelector(".treeSizeTools");
+  const stage=$("gardenZoomStage");
+  const toolbarSlot=$("gardenZoomToolbarSlot");
+  const sizeSlot=$("gardenZoomSizeSlot");
+  if(!scene||!toolbar||!sizeTools||!stage||!toolbarSlot||!sizeSlot)return;
+  const sceneMarker=document.createComment("garden scene position");
+  const toolbarMarker=document.createComment("garden toolbar position");
+  const sizeMarker=document.createComment("garden size tools position");
+  scene.parentNode.insertBefore(sceneMarker,scene);
+  toolbar.parentNode.insertBefore(toolbarMarker,toolbar);
+  sizeTools.parentNode.insertBefore(sizeMarker,sizeTools);
+  gardenZoomHomes={sceneMarker,toolbarMarker,sizeMarker};
+  stage.appendChild(scene);
+  toolbarSlot.appendChild(toolbar);
+  sizeSlot.appendChild(sizeTools);
+  scene.classList.add("gardenZoomScene");
+  gardenZoomLevel=1;gardenZoomPanX=0;gardenZoomPanY=0;
+  applyGardenZoom();
+  modal.classList.add("show");
+  document.body.style.overflow="hidden";
+  updateTreeSizeStatus();
+}
+function closeGardenZoom(){
+  const modal=$("gardenZoomModal");
+  if(!modal||!modal.classList.contains("show"))return;
+  if(gardenZoomPanPointer){gardenZoomPanPointer=null;}
+  const scene=$("forestScene");
+  const toolbar=document.querySelector(".gardenZoomPanel .forestToolbar");
+  const sizeTools=document.querySelector(".gardenZoomPanel .treeSizeTools");
+  if(gardenZoomHomes){
+    const {sceneMarker,toolbarMarker,sizeMarker}=gardenZoomHomes;
+    if(toolbar&&toolbarMarker.parentNode)toolbarMarker.parentNode.insertBefore(toolbar,toolbarMarker);
+    if(sizeTools&&sizeMarker.parentNode)sizeMarker.parentNode.insertBefore(sizeTools,sizeMarker);
+    if(scene&&sceneMarker.parentNode)sceneMarker.parentNode.insertBefore(scene,sceneMarker);
+    sceneMarker.remove();toolbarMarker.remove();sizeMarker.remove();
+    gardenZoomHomes=null;
+  }
+  scene?.classList.remove("gardenZoomScene");
+  if(scene){
+    scene.style.removeProperty("--garden-zoom");
+    scene.style.removeProperty("--garden-pan-x");
+    scene.style.removeProperty("--garden-pan-y");
+  }
+  modal.classList.remove("show");
+  document.body.style.overflow="";
+  gardenZoomLevel=1;gardenZoomPanX=0;gardenZoomPanY=0;
+}
+$("openGardenZoom")?.addEventListener("click",openGardenZoom);
+$("closeGardenZoom")?.addEventListener("click",closeGardenZoom);
+$("gardenZoomIn")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel+0.15));
+$("gardenZoomOut")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel-0.15));
+$("gardenZoomFit")?.addEventListener("click",()=>setGardenZoom(1));
+$("forestScene")?.addEventListener("click",event=>{
+  if(event.target===$("forestScene")&&!$("gardenZoomModal")?.classList.contains("show"))openGardenZoom();
+});
+$("gardenZoomStage")?.addEventListener("pointerdown",event=>{
+  if(! $("gardenZoomModal")?.classList.contains("show")||gardenZoomLevel<=1.001)return;
+  if(event.target.closest(".forestObject"))return;
+  gardenZoomPanPointer={id:event.pointerId,x:event.clientX,y:event.clientY,baseX:gardenZoomPanX,baseY:gardenZoomPanY};
+  $("gardenZoomStage").setPointerCapture?.(event.pointerId);
+  event.preventDefault();
+});
+$("gardenZoomStage")?.addEventListener("pointermove",event=>{
+  const drag=gardenZoomPanPointer;
+  if(!drag||drag.id!==event.pointerId)return;
+  const scene=$("forestScene"),stage=$("gardenZoomStage");
+  const maxX=Math.max(0,(scene.offsetWidth*gardenZoomLevel-stage.clientWidth)/2);
+  const maxY=Math.max(0,(scene.offsetHeight*gardenZoomLevel-stage.clientHeight)/2);
+  gardenZoomPanX=clamp(drag.baseX+event.clientX-drag.x,-maxX,maxX);
+  gardenZoomPanY=clamp(drag.baseY+event.clientY-drag.y,-maxY,maxY);
+  applyGardenZoom();
+});
+function endGardenZoomPan(event){
+  if(gardenZoomPanPointer&&gardenZoomPanPointer.id===event.pointerId)gardenZoomPanPointer=null;
+}
+$("gardenZoomStage")?.addEventListener("pointerup",endGardenZoomPan);
+$("gardenZoomStage")?.addEventListener("pointercancel",endGardenZoomPan);
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeGardenZoom();
+});
+
 function updateTreeSizeStatus(){
   const selected=forestObjects.find(o=>o.id===selectedObjectId);
   const status=$("treeSizeStatus");
