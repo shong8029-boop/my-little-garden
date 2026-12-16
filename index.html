@@ -1679,6 +1679,74 @@ body{
   #lifeModal.lifeLargeText .lifeChoices .choice{font-size:17px!important}
 }
 
+
+/* Final garden intro and immersive, genuinely zoomable garden view. */
+.brandSub{
+  max-width:620px;
+  line-height:1.5;
+  white-space:normal;
+}
+.gardenZoomHeaderActions{display:flex;align-items:center;gap:8px}
+.gardenZoomRename{
+  border:1px solid #cbdcc5;
+  border-radius:999px;
+  padding:8px 12px;
+  background:#edf5e7;
+  color:#4f7652;
+  font-size:13px;
+  font-weight:900;
+}
+.gardenZoomModal.show{z-index:1200}
+#gardenNameModal.show{z-index:1300}
+.gardenZoomModal .forestScene.gardenZoomScene{
+  width:var(--garden-base-size,min(calc(100vw - 12px),calc(100dvh - 150px)))!important;
+  height:var(--garden-base-size,min(calc(100vw - 12px),calc(100dvh - 150px)))!important;
+  max-width:none!important;
+  min-height:0!important;
+}
+.gardenZoomPanel{
+  max-height:23dvh;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+.gardenZoomScaleControls{
+  min-height:38px;
+  gap:12px;
+  margin-bottom:3px;
+}
+.gardenZoomScaleControls button{
+  min-width:42px;
+  min-height:38px;
+  font-size:21px;
+}
+.gardenZoomScaleControls #gardenZoomFit{font-size:13px}
+.gardenZoomPanel .forestToolbar .tools{gap:6px}
+.gardenZoomPanel .forestToolbar .tool{padding:7px 10px;font-size:12px}
+.gardenZoomPanel .treeSizeTools{gap:6px}
+.gardenZoomPanel .treeSizeTools .tool{min-height:36px;padding:7px 12px}
+.gardenZoomTip{font-size:11px}
+#gardenZoomStage{overscroll-behavior:contain;touch-action:none}
+@media(max-width:760px){
+  .brandSub{font-size:13px;max-width:100%;line-height:1.45}
+  .gardenZoomHeader{min-height:48px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}
+  .gardenZoomHeader strong{font-size:15px}
+  .gardenZoomRename{font-size:12px;padding:8px 10px}
+  .gardenZoomClose{font-size:12px;padding:8px 12px}
+  .gardenZoomPanel{max-height:24dvh;padding:5px 7px calc(5px + env(safe-area-inset-bottom))}
+  .gardenZoomScaleControls{gap:9px;min-height:40px}
+  .gardenZoomScaleControls button{min-width:42px;min-height:38px}
+  .gardenZoomPanel .forestToolbar .tools{gap:4px}
+  .gardenZoomPanel .forestToolbar .tool{font-size:11px;padding:7px 8px}
+  .gardenZoomPanel .treeSizeTools{margin-top:2px!important;padding:4px 5px!important}
+  .gardenZoomPanel .treeSizeTools span{font-size:11px}
+  .gardenZoomTip{margin-top:3px;font-size:10px}
+}
+@media(max-width:380px){
+  .gardenZoomHeaderActions{gap:5px}
+  .gardenZoomRename{font-size:11px;padding:7px 8px}
+  .gardenZoomClose{font-size:11px;padding:7px 9px}
+  .gardenZoomPanel .forestToolbar .tool{font-size:10px;padding:6px 6px}
+}
+
 </style>
 </head>
 <body>
@@ -1708,7 +1776,7 @@ body{
     <div class="brandWords">
       
       <div class="brandTitle">나의 작은 정원</div>
-      <div class="brandSub">나만의 정원을 가꾸어 보세요</div>
+      <div class="brandSub">한 사람의 삶을 살아보면 그 경험이 나무 한 그루로 남아요. 나만의 정원을 가꾸어 보세요.</div>
     </div>
   </div>
   <div class="storageControls">
@@ -1723,13 +1791,7 @@ body{
 </header>
 
 <section class="intro">
-  <div class="gardenHeading">
-    <div>
-      <h2 id="gardenNameDisplay">내 정원</h2>
-      <p>한 사람의 삶을 끝까지 살아보면 그 경험이 나무 한 그루로 남아요. 나무와 장식을 놓아 나만의 정원을 가꾸고, 숲 게시판에서 서로의 정원을 구경해요.</p>
-    </div>
-    <button class="renameGardenBtn" id="editGardenNameBtn" type="button">✏️ 이름 바꾸기</button>
-  </div>
+  <span id="gardenNameDisplay" hidden>내 정원</span>
   <div class="stats">
     <span class="statPill">🌳 나무 <b id="treeCount">0</b>그루</span>
     <span class="statPill">🎨 장식 <b id="decorCount">0</b>개</span>
@@ -1757,8 +1819,11 @@ body{
 
 <div class="gardenZoomModal" id="gardenZoomModal" aria-label="정원 크게 보기">
   <div class="gardenZoomHeader">
-    <strong>🌷 내 정원</strong>
-    <button type="button" class="gardenZoomClose" id="closeGardenZoom">닫기 ✕</button>
+    <strong>🌷 <span id="gardenZoomName">내 정원</span></strong>
+    <div class="gardenZoomHeaderActions">
+      <button type="button" class="gardenZoomRename" id="editGardenNameInZoom">✏️ 이름 바꾸기</button>
+      <button type="button" class="gardenZoomClose" id="closeGardenZoom">닫기 ✕</button>
+    </div>
   </div>
   <div class="gardenZoomStage" id="gardenZoomStage"></div>
   <div class="gardenZoomPanel">
@@ -3107,6 +3172,8 @@ function saveGardenName(){
   gardenName=value;
   const display=$("gardenNameDisplay");
   if(display)display.textContent=value;
+  const zoomName=$("gardenZoomName");
+  if(zoomName)zoomName.textContent=value;
   const sign=$("islandSign");if(sign)sign.textContent=value;
   $("gardenNameModal")?.classList.remove("show");
   renderForest();
@@ -3114,13 +3181,36 @@ function saveGardenName(){
   saveBrowserState(false);
 }
 
-/* Full-screen garden view: move the existing scene and controls so all existing
-   drag, selection, tree-size and save behavior continues to work unchanged. */
+
+/* Full-screen garden view with 4x button zoom, pinch zoom and drag-to-pan. */
 let gardenZoomLevel=1;
 let gardenZoomPanX=0;
 let gardenZoomPanY=0;
 let gardenZoomHomes=null;
 let gardenZoomPanPointer=null;
+const gardenZoomPointers=new Map();
+let gardenZoomPinch=null;
+function gardenZoomBounds(){
+  const scene=$("forestScene"),stage=$("gardenZoomStage");
+  if(!scene||!stage)return {x:0,y:0};
+  return {
+    x:Math.max(0,(scene.offsetWidth*gardenZoomLevel-stage.clientWidth)/2),
+    y:Math.max(0,(scene.offsetHeight*gardenZoomLevel-stage.clientHeight)/2)
+  };
+}
+function clampGardenPan(){
+  const b=gardenZoomBounds();
+  gardenZoomPanX=clamp(gardenZoomPanX,-b.x,b.x);
+  gardenZoomPanY=clamp(gardenZoomPanY,-b.y,b.y);
+}
+function fitGardenSceneToStage(){
+  const scene=$("forestScene"),stage=$("gardenZoomStage");
+  if(!scene||!stage||!$("gardenZoomModal")?.classList.contains("show"))return;
+  const side=Math.max(180,Math.floor(Math.min(stage.clientWidth-12,stage.clientHeight-12)));
+  scene.style.setProperty("--garden-base-size",side+"px");
+  clampGardenPan();
+  applyGardenZoom();
+}
 function applyGardenZoom(){
   const scene=$("forestScene");
   if(!scene)return;
@@ -3130,14 +3220,23 @@ function applyGardenZoom(){
   const label=$("gardenZoomLevel");
   if(label)label.textContent=Math.round(gardenZoomLevel*100)+"%";
 }
-function setGardenZoom(next){
+function setGardenZoom(next,clientX=null,clientY=null){
   const previous=gardenZoomLevel;
-  gardenZoomLevel=clamp(next,1,1.6);
-  if(gardenZoomLevel===1){gardenZoomPanX=0;gardenZoomPanY=0;}
-  else if(gardenZoomLevel>previous){
-    gardenZoomPanX*=gardenZoomLevel/previous;
-    gardenZoomPanY*=gardenZoomLevel/previous;
+  const nextZoom=clamp(next,1,4);
+  if(nextZoom===previous)return;
+  const stage=$("gardenZoomStage");
+  if(stage){
+    const rect=stage.getBoundingClientRect();
+    const fx=clientX===null?rect.width/2:clientX-rect.left;
+    const fy=clientY===null?rect.height/2:clientY-rect.top;
+    const localX=fx-rect.width/2;
+    const localY=fy-rect.height/2;
+    gardenZoomPanX=localX-((localX-gardenZoomPanX)/previous)*nextZoom;
+    gardenZoomPanY=localY-((localY-gardenZoomPanY)/previous)*nextZoom;
   }
+  gardenZoomLevel=nextZoom;
+  if(gardenZoomLevel===1){gardenZoomPanX=0;gardenZoomPanY=0;}
+  clampGardenPan();
   applyGardenZoom();
 }
 function openGardenZoom(){
@@ -3162,15 +3261,18 @@ function openGardenZoom(){
   sizeSlot.appendChild(sizeTools);
   scene.classList.add("gardenZoomScene");
   gardenZoomLevel=1;gardenZoomPanX=0;gardenZoomPanY=0;
-  applyGardenZoom();
+  const name=$("gardenZoomName");
+  if(name)name.textContent=gardenName||"내 정원";
   modal.classList.add("show");
   document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>fitGardenSceneToStage());
   updateTreeSizeStatus();
 }
 function closeGardenZoom(){
   const modal=$("gardenZoomModal");
   if(!modal||!modal.classList.contains("show"))return;
-  if(gardenZoomPanPointer){gardenZoomPanPointer=null;}
+  gardenZoomPointers.clear();gardenZoomPinch=null;gardenZoomPanPointer=null;
+  dragState=null;
   const scene=$("forestScene");
   const toolbar=document.querySelector(".gardenZoomPanel .forestToolbar");
   const sizeTools=document.querySelector(".gardenZoomPanel .treeSizeTools");
@@ -3187,6 +3289,7 @@ function closeGardenZoom(){
     scene.style.removeProperty("--garden-zoom");
     scene.style.removeProperty("--garden-pan-x");
     scene.style.removeProperty("--garden-pan-y");
+    scene.style.removeProperty("--garden-base-size");
   }
   modal.classList.remove("show");
   document.body.style.overflow="";
@@ -3194,34 +3297,80 @@ function closeGardenZoom(){
 }
 $("openGardenZoom")?.addEventListener("click",openGardenZoom);
 $("closeGardenZoom")?.addEventListener("click",closeGardenZoom);
-$("gardenZoomIn")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel+0.15));
-$("gardenZoomOut")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel-0.15));
+$("editGardenNameInZoom")?.addEventListener("click",openGardenNameEditor);
+$("gardenZoomIn")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel+0.25));
+$("gardenZoomOut")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel-0.25));
 $("gardenZoomFit")?.addEventListener("click",()=>setGardenZoom(1));
 $("forestScene")?.addEventListener("click",event=>{
   if(event.target===$("forestScene")&&!$("gardenZoomModal")?.classList.contains("show"))openGardenZoom();
 });
-$("gardenZoomStage")?.addEventListener("pointerdown",event=>{
-  if(! $("gardenZoomModal")?.classList.contains("show")||gardenZoomLevel<=1.001)return;
-  if(event.target.closest(".forestObject"))return;
-  gardenZoomPanPointer={id:event.pointerId,x:event.clientX,y:event.clientY,baseX:gardenZoomPanX,baseY:gardenZoomPanY};
-  $("gardenZoomStage").setPointerCapture?.(event.pointerId);
-  event.preventDefault();
+const gardenZoomStage=$("gardenZoomStage");
+gardenZoomStage?.addEventListener("pointerdown",event=>{
+  if(!$("gardenZoomModal")?.classList.contains("show"))return;
+  const isObject=!!event.target.closest(".forestObject");
+  gardenZoomPointers.set(event.pointerId,{x:event.clientX,y:event.clientY,isObject});
+  if(gardenZoomPointers.size===2){
+    const pts=[...gardenZoomPointers.entries()];
+    const a=pts[0][1],b=pts[1][1];
+    const distance=Math.hypot(a.x-b.x,a.y-b.y);
+    gardenZoomPinch={
+      ids:pts.map(p=>p[0]),
+      startDistance:Math.max(1,distance),
+      startZoom:gardenZoomLevel,
+      startPanX:gardenZoomPanX,
+      startPanY:gardenZoomPanY
+    };
+    gardenZoomPanPointer=null;
+    dragState=null;
+    pts.forEach(([id])=>{try{gardenZoomStage.setPointerCapture(id)}catch(e){}});
+    event.preventDefault();
+    return;
+  }
+  if(!isObject&&gardenZoomLevel>1.001){
+    gardenZoomPanPointer={id:event.pointerId,x:event.clientX,y:event.clientY,baseX:gardenZoomPanX,baseY:gardenZoomPanY};
+    try{gardenZoomStage.setPointerCapture(event.pointerId)}catch(e){}
+    event.preventDefault();
+  }
 });
-$("gardenZoomStage")?.addEventListener("pointermove",event=>{
+gardenZoomStage?.addEventListener("pointermove",event=>{
+  if(gardenZoomPointers.has(event.pointerId)){
+    const p=gardenZoomPointers.get(event.pointerId);
+    p.x=event.clientX;p.y=event.clientY;
+  }
+  if(gardenZoomPinch){
+    const a=gardenZoomPointers.get(gardenZoomPinch.ids[0]);
+    const b=gardenZoomPointers.get(gardenZoomPinch.ids[1]);
+    if(a&&b){
+      const distance=Math.hypot(a.x-b.x,a.y-b.y);
+      const next=clamp(gardenZoomPinch.startZoom*(distance/gardenZoomPinch.startDistance),1,4);
+      const stageRect=gardenZoomStage.getBoundingClientRect();
+      const midX=(a.x+b.x)/2-stageRect.left-stageRect.width/2;
+      const midY=(a.y+b.y)/2-stageRect.top-stageRect.height/2;
+      const worldX=(midX-gardenZoomPinch.startPanX)/gardenZoomPinch.startZoom;
+      const worldY=(midY-gardenZoomPinch.startPanY)/gardenZoomPinch.startZoom;
+      gardenZoomLevel=next;
+      gardenZoomPanX=midX-worldX*next;
+      gardenZoomPanY=midY-worldY*next;
+      clampGardenPan();applyGardenZoom();
+      event.preventDefault();
+      return;
+    }
+  }
   const drag=gardenZoomPanPointer;
   if(!drag||drag.id!==event.pointerId)return;
-  const scene=$("forestScene"),stage=$("gardenZoomStage");
-  const maxX=Math.max(0,(scene.offsetWidth*gardenZoomLevel-stage.clientWidth)/2);
-  const maxY=Math.max(0,(scene.offsetHeight*gardenZoomLevel-stage.clientHeight)/2);
-  gardenZoomPanX=clamp(drag.baseX+event.clientX-drag.x,-maxX,maxX);
-  gardenZoomPanY=clamp(drag.baseY+event.clientY-drag.y,-maxY,maxY);
-  applyGardenZoom();
+  gardenZoomPanX=drag.baseX+event.clientX-drag.x;
+  gardenZoomPanY=drag.baseY+event.clientY-drag.y;
+  clampGardenPan();applyGardenZoom();
+  event.preventDefault();
 });
-function endGardenZoomPan(event){
+function endGardenZoomPointer(event){
+  gardenZoomPointers.delete(event.pointerId);
+  if(gardenZoomPinch&&gardenZoomPinch.ids.includes(event.pointerId))gardenZoomPinch=null;
   if(gardenZoomPanPointer&&gardenZoomPanPointer.id===event.pointerId)gardenZoomPanPointer=null;
 }
-$("gardenZoomStage")?.addEventListener("pointerup",endGardenZoomPan);
-$("gardenZoomStage")?.addEventListener("pointercancel",endGardenZoomPan);
+gardenZoomStage?.addEventListener("pointerup",endGardenZoomPointer);
+gardenZoomStage?.addEventListener("pointercancel",endGardenZoomPointer);
+window.addEventListener("resize",()=>fitGardenSceneToStage());
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape")closeGardenZoom();
 });
