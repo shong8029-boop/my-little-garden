@@ -1511,8 +1511,8 @@ body{
     padding:5px 6px;
     border-width:1px;
     border-radius:11px;
-    font-size:10px;
-    line-height:1.2;
+    font-size:11px;
+    line-height:1.25;
     white-space:nowrap;
     box-shadow:0 2px 0 #b9a77d;
   }
@@ -1520,7 +1520,7 @@ body{
     box-sizing:border-box;
     flex:0 1 auto;
     width:100%;
-    max-height:40dvh;
+    max-height:44dvh;
     min-height:0;
     margin:11px auto 0!important;
     padding:13px 13px 11px!important;
@@ -1544,10 +1544,10 @@ body{
     gap:7px;
   }
   #lifeModal .lifeSpeakerName{
-    min-height:30px;
-    padding:4px 11px;
+    min-height:33px;
+    padding:5px 12px;
     border-width:1px;
-    font-size:13px;
+    font-size:15px;
     box-shadow:none;
   }
   #lifeModal .lifeVoiceButton{
@@ -1559,25 +1559,25 @@ body{
     box-shadow:none;
   }
   #lifeModal .lifeIntroText{
-    margin:0 0 4px;
-    font-size:11px;
-    line-height:1.35;
+    margin:0 0 5px;
+    font-size:13px;
+    line-height:1.4;
   }
   #lifeModal .lifeChapterText{
-    margin:0 0 5px;
-    font-size:17px;
-    line-height:1.3;
+    margin:0 0 6px;
+    font-size:19px;
+    line-height:1.35;
   }
   #lifeModal .lifeStoryText{
-    font-size:14px;
-    line-height:1.43;
+    font-size:16px;
+    line-height:1.48;
     font-weight:600;
     letter-spacing:0;
   }
   #lifeModal .lifeSpeechFoot{
-    margin-top:6px;
-    padding-top:5px;
-    font-size:11px;
+    margin-top:7px;
+    padding-top:6px;
+    font-size:12px;
   }
   #lifeModal .lifeVoiceStop{font-size:11px}
   #lifeModal .lifeCharacterStage{display:none!important}
@@ -1598,21 +1598,21 @@ body{
     display:flex;
     flex-direction:column;
     align-items:stretch;
-    gap:5px;
+    gap:6px;
     margin:0 0 6px;
-    padding:7px 8px;
+    padding:8px 9px;
     border-width:1px;
     border-radius:13px;
-    font-size:11px;
+    font-size:13px;
   }
-  #lifeModal #infoSlot .infoBannerHeading{font-size:11px}
+  #lifeModal #infoSlot .infoBannerHeading{font-size:13px}
   #lifeModal #infoSlot .infoCardButtons{gap:5px}
   #lifeModal #infoSlot .infoCardMini{
-    min-height:32px;
-    padding:5px 7px;
+    min-height:38px;
+    padding:7px 8px;
     border-radius:10px;
-    font-size:11px;
-    line-height:1.25;
+    font-size:13px;
+    line-height:1.3;
   }
   #lifeModal .lifeChoices{
     display:grid;
@@ -1622,23 +1622,61 @@ body{
   }
   #lifeModal .lifeChoices .choice{
     box-sizing:border-box;
-    min-height:44px;
-    padding:8px 11px;
+    min-height:52px;
+    padding:10px 12px;
     border-width:2px;
     border-radius:15px;
-    font-size:14px;
-    line-height:1.32;
+    font-size:16px;
+    line-height:1.4;
     box-shadow:0 2px 0 #c58b3e,0 3px 8px rgba(46,83,61,.10);
   }
   #lifeModal .lifeLog{display:none!important}
   #lifeModal #lifeStats{display:none!important}
 }
 @media(max-width:380px){
-  #lifeModal .lifeHudPoints span{font-size:9px;padding:4px 5px}
-  #lifeModal .lifeExit{font-size:11px;padding:5px 8px}
-  #lifeModal .lifeSpeechPanel{max-height:38dvh}
-  #lifeModal .lifeStoryText{font-size:13px;line-height:1.38}
-  #lifeModal .lifeChoices .choice{font-size:13px;min-height:41px;padding:7px 9px}
+  #lifeModal .lifeHudPoints span{font-size:10px;padding:4px 5px}
+  #lifeModal .lifeExit{font-size:12px;padding:5px 8px}
+  #lifeModal .lifeSpeechPanel{max-height:43dvh}
+  #lifeModal .lifeStoryText{font-size:15px;line-height:1.43}
+  #lifeModal .lifeChoices .choice{font-size:15px;min-height:48px;padding:9px 10px}
+}
+
+
+/* Senior-friendly reading sizes and an optional larger-text setting. */
+.lifeSpeakerTools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.lifeTextSizeButton{
+  min-width:40px;
+  height:40px;
+  padding:0 8px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:50%;
+  background:rgba(255,255,247,.94);
+  color:#6b7650;
+  font-size:16px;
+  font-weight:900;
+  box-shadow:0 2px 5px rgba(95,80,54,.13);
+  cursor:pointer;
+}
+.lifeTextSizeButton[aria-pressed="true"]{background:#5e8d65;color:#fff;border-color:#5e8d65}
+@media(max-width:700px){
+  #lifeModal .lifeSpeakerTools{gap:5px}
+  #lifeModal .lifeTextSizeButton{min-width:36px;width:36px;height:36px;padding:0;font-size:16px;box-shadow:none}
+  #lifeModal .lifeVoiceButton{flex-basis:36px;width:36px;height:36px}
+}
+/* Larger text mode enlarges the story and choices without changing the overall screen. */
+#lifeModal.lifeLargeText .lifeIntroText{font-size:15px!important;line-height:1.48!important}
+#lifeModal.lifeLargeText .lifeChapterText{font-size:21px!important;line-height:1.38!important}
+#lifeModal.lifeLargeText .lifeStoryText{font-size:18px!important;line-height:1.55!important}
+#lifeModal.lifeLargeText .lifeSpeechFoot{font-size:14px!important}
+#lifeModal.lifeLargeText .lifeChoices .choice{font-size:18px!important;line-height:1.45!important;min-height:58px!important}
+#lifeModal.lifeLargeText #infoSlot .infoBannerHeading{font-size:14px!important}
+#lifeModal.lifeLargeText #infoSlot .infoCardMini{font-size:14px!important;min-height:42px!important}
+#lifeModal.lifeLargeText .lifeHudPoints span{font-size:12px!important}
+#lifeModal.lifeLargeText .lifeExit{font-size:13px!important}
+@media(max-width:380px){
+  #lifeModal.lifeLargeText .lifeSpeechPanel{max-height:46dvh!important}
+  #lifeModal.lifeLargeText .lifeStoryText{font-size:17px!important}
+  #lifeModal.lifeLargeText .lifeChoices .choice{font-size:17px!important}
 }
 
 </style>
@@ -1863,7 +1901,10 @@ body{
     <div class="lifeMiniTree" id="lifeMiniTree" aria-hidden="true"></div>
     <div class="lifeSpeakerLine">
       <span class="lifeSpeakerName" id="lifeTitle"></span>
-      <button class="lifeVoiceButton" id="lifeSpeak" type="button" aria-label="상황과 선택지 읽어주기">🔊</button>
+      <div class="lifeSpeakerTools">
+        <button class="lifeTextSizeButton" id="lifeTextSizeToggle" type="button" aria-label="글씨 크게 보기" aria-pressed="false">가+</button>
+        <button class="lifeVoiceButton" id="lifeSpeak" type="button" aria-label="상황과 선택지 읽어주기">🔊</button>
+      </div>
     </div>
     <div class="lifeIntroText" id="lifeIntro"></div>
     <div class="lifeChapterText" id="lifeChapter"></div>
@@ -3509,6 +3550,27 @@ $("lifeSpeak").onclick=()=>{
   speakText(spoken,$("lifeSpeak"));
 };
 $("lifeStop").onclick=stopSpeech;
+
+/* Reading-size preference is saved on this device and can be changed at any time. */
+const LIFE_TEXT_SIZE_KEY="myLittleGarden.lifeTextLarge.v1";
+function setLifeTextLarge(enabled){
+  const modal=$("lifeModal");
+  const button=$("lifeTextSizeToggle");
+  if(!modal)return;
+  modal.classList.toggle("lifeLargeText",!!enabled);
+  if(button){
+    button.setAttribute("aria-pressed",enabled?"true":"false");
+    button.setAttribute("aria-label",enabled?"기본 글씨 크기로 보기":"글씨 크게 보기");
+    button.textContent=enabled?"가−":"가+";
+    button.title=enabled?"기본 글씨 크기":"글씨 크게 보기";
+  }
+  try{localStorage.setItem(LIFE_TEXT_SIZE_KEY,enabled?"true":"false")}catch(e){}
+}
+let lifeTextLarge=false;
+try{lifeTextLarge=localStorage.getItem(LIFE_TEXT_SIZE_KEY)==="true"}catch(e){}
+setLifeTextLarge(lifeTextLarge);
+$("lifeTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!$("lifeModal").classList.contains("lifeLargeText")));
+
 $("quitLife").onclick=()=>{stopSpeech();$("lifeModal").classList.remove("show");currentLife=null;state=null;nodeId=null;saveBrowserState(false);toast("이번 인생은 중간에 멈췄어요.")};
 $("infoLibraryBtn").onclick=()=>{renderInfoLibrary("all");$("infoLibraryModal").classList.add("show")};
 $("infoLibraryClose").onclick=()=>$("infoLibraryModal").classList.remove("show");
