@@ -2760,6 +2760,77 @@ body{
   background:#f8f3df!important;
 }
 
+
+/* Match sticky point chips to the existing tree/decor count pills. */
+.stickyPointsBar{
+  background:#f8f3df!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:8px 12px!important;
+}
+.stickyPointsBar .lifeWallet{gap:9px!important}
+.stickyPointsBar .lifeWallet span{
+  background:#fff!important;
+  border:2px solid #dbe3d4!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+  color:#28543a!important;
+  padding:7px 13px!important;
+  font-size:16px!important;
+  font-weight:800!important;
+}
+.stickyPointsBar .lifeWallet b{
+  color:#28543a!important;
+  font-size:18px!important;
+  font-weight:900!important;
+}
+/* Tree-size helper text should be readable on desktop, including inside the zoom view. */
+.treeSizeTools span{
+  color:#28543a!important;
+  font-size:16px!important;
+  line-height:1.45!important;
+  font-weight:700!important;
+}
+.gardenZoomPanel .treeSizeTools span{
+  font-size:16px!important;
+}
+body.siteLargeText .treeSizeTools span,
+body.siteLargeText .gardenZoomPanel .treeSizeTools span{
+  font-size:18px!important;
+}
+@media(max-width:760px){
+  .stickyPointsBar{
+    background:#f8f3df!important;
+    padding:6px 8px!important;
+  }
+  .stickyPointsBar .lifeWallet{gap:6px!important}
+  .stickyPointsBar .lifeWallet span{
+    min-height:42px!important;
+    padding:7px 8px!important;
+    font-size:14px!important;
+    border:2px solid #dbe3d4!important;
+    border-radius:999px!important;
+    background:#fff!important;
+    box-shadow:none!important;
+  }
+  .stickyPointsBar .lifeWallet b{font-size:16px!important}
+  .treeSizeTools span,
+  .gardenZoomPanel .treeSizeTools span{
+    font-size:14px!important;
+    line-height:1.4!important;
+  }
+  body.siteLargeText .stickyPointsBar .lifeWallet span{font-size:16px!important}
+  body.siteLargeText .stickyPointsBar .lifeWallet b{font-size:18px!important}
+  body.siteLargeText .treeSizeTools span,
+  body.siteLargeText .gardenZoomPanel .treeSizeTools span{font-size:15px!important}
+}
+@media(max-width:380px){
+  .stickyPointsBar .lifeWallet span{font-size:12px!important;padding:6px 6px!important}
+  .stickyPointsBar .lifeWallet b{font-size:14px!important}
+  body.siteLargeText .stickyPointsBar .lifeWallet span{font-size:14px!important}
+  body.siteLargeText .stickyPointsBar .lifeWallet b{font-size:16px!important}
+}
+
 </style>
 </head>
 <body>
