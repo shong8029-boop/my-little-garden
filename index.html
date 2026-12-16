@@ -1797,6 +1797,90 @@ body.siteLargeText .speciesInfo b{font-size:15px!important}
 body.siteLargeText .speciesInfo small{font-size:13px!important}
 body.siteLargeText .mobileGardenDecorBtn{font-size:18px!important}
 
+
+/* Desktop accessibility controls: stable two-row header layout and stronger type scaling. */
+@media(min-width:761px){
+  .top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "brand storage"
+      "wallet access";
+    align-items:center;
+    column-gap:22px;
+    row-gap:10px;
+    flex-wrap:initial!important;
+  }
+  .top .brand{grid-area:brand;min-width:0;flex:initial!important}
+  .top .storageControls{grid-area:storage;margin-left:0!important;justify-content:flex-end}
+  .top .wallet{grid-area:wallet;justify-self:start;max-width:100%}
+  .top .mainAccessBar{
+    grid-area:access;
+    display:flex!important;
+    width:auto;
+    min-width:0;
+    flex:initial!important;
+    justify-content:flex-end;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:10px;
+    padding:0;
+  }
+  .top .mainAccessBtn{
+    min-height:44px;
+    padding:10px 16px;
+    font-size:15px;
+    white-space:nowrap;
+  }
+}
+.mainAccessBtn{
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.mainAccessBtn:focus-visible{
+  outline:3px solid #f4c35f;
+  outline-offset:3px;
+}
+.mainAccessBtn[aria-pressed="true"]{
+  background:#dceecb!important;
+  color:#365f43!important;
+  border-color:#f4d27c!important;
+  box-shadow:0 0 0 3px rgba(244,210,124,.3),0 3px 0 rgba(57,91,58,.18);
+}
+body.siteLargeText .brandTitle{font-size:clamp(30px,3.3vw,42px)!important}
+body.siteLargeText .brandSub{font-size:16px!important;line-height:1.6!important}
+body.siteLargeText .wallet{font-size:16px!important;gap:13px}
+body.siteLargeText .wallet b{font-size:19px!important}
+body.siteLargeText .mainAccessBtn{font-size:16px!important;min-height:48px;padding:11px 17px}
+body.siteLargeText .intro p{font-size:17px!important;line-height:1.65!important}
+body.siteLargeText .intro h2{font-size:26px!important}
+body.siteLargeText .statPill{font-size:16px!important;padding:9px 13px}
+body.siteLargeText .forestHint{font-size:16px!important;line-height:1.5}
+body.siteLargeText .tool{font-size:16px!important;padding:11px 14px}
+body.siteLargeText .primaryLifeCopy strong{font-size:30px!important}
+body.siteLargeText .primaryLifeCopy small{font-size:17px!important;line-height:1.5}
+body.siteLargeText .action{font-size:21px!important;line-height:1.4}
+body.siteLargeText .action small{font-size:16px!important;line-height:1.45}
+body.siteLargeText .inventoryHead h2{font-size:24px!important}
+body.siteLargeText .speciesInfo b{font-size:17px!important}
+body.siteLargeText .speciesInfo small{font-size:15px!important}
+body.siteLargeText .storageStatus{font-size:13px!important}
+body.siteLargeText .storageButton{font-size:14px!important;padding:9px 14px}
+body.siteLargeText .card h2{font-size:26px!important;line-height:1.35}
+body.siteLargeText .card p,
+body.siteLargeText .card .storyBox,
+body.siteLargeText .card .endingBox{font-size:18px!important;line-height:1.65!important}
+body.siteLargeText .card label,
+body.siteLargeText .card .choice{font-size:17px!important;line-height:1.5}
+@media(max-width:760px){
+  body.siteLargeText .mainAccessBtn{font-size:15px!important;min-height:46px}
+  body.siteLargeText .intro p{font-size:16px!important}
+  body.siteLargeText .action{font-size:18px!important}
+  body.siteLargeText .action small{font-size:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -3778,7 +3862,10 @@ let lifeTextLarge=false;
 try{lifeTextLarge=localStorage.getItem(LIFE_TEXT_SIZE_KEY)==="true"}catch(e){}
 setLifeTextLarge(lifeTextLarge);
 $("lifeTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!lifeTextLarge));
-$("mainTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!lifeTextLarge));
+$("mainTextSizeToggle")?.addEventListener("click",()=>{
+  setLifeTextLarge(!lifeTextLarge);
+  toast(lifeTextLarge?"글씨를 크게 설정했어요.":"기본 글씨 크기로 돌아왔어요.");
+});
 
 $("quitLife").onclick=()=>{stopSpeech();$("lifeModal").classList.remove("show");currentLife=null;state=null;nodeId=null;saveBrowserState(false);toast("이번 인생은 중간에 멈췄어요.")};
 $("infoLibraryBtn").onclick=()=>{renderInfoLibrary("all");$("infoLibraryModal").classList.add("show")};
