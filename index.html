@@ -2573,6 +2573,33 @@ body.siteLargeText .resetStorageButton{font-size:16px!important;min-height:44px!
   body.siteLargeText .controls #lifeBtn .primaryLifeCopy small{font-size:14px!important}
 }
 
+
+/* Tree sprites must stay clean: remove the square selection/focus tile. */
+#forestScene .forestObject.tree,
+#forestScene .forestObject.tree.selected,
+#forestScene .forestObject.tree:focus,
+#forestScene .forestObject.tree:focus-visible,
+#forestScene .forestObject.tree:active{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  outline:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#forestScene .forestObject.tree .treeArt,
+#forestScene .forestObject.tree img{
+  display:block!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#forestScene .forestObject.tree:before,
+#forestScene .forestObject.tree:after{display:none!important;content:none!important}
+
 </style>
 </head>
 <body>
