@@ -2896,6 +2896,39 @@ body.siteLargeText .gardenZoomPanel .treeSizeTools span{
 .top{
   background:#FFFAF4!important;
 }
+
+/* Large-text mode: explicitly scale text inside every main action button.
+   These selectors override the fixed-size menu button rules above. */
+body.siteLargeText .controls .action:not(#lifeBtn){
+  font-size:25px!important;
+  line-height:1.5!important;
+}
+body.siteLargeText .controls .action:not(#lifeBtn) small{
+  font-size:19px!important;
+  line-height:1.55!important;
+}
+body.siteLargeText .controls #lifeBtn .primaryLifeCopy strong{
+  font-size:36px!important;
+  line-height:1.3!important;
+}
+body.siteLargeText .controls #lifeBtn .primaryLifeCopy small{
+  font-size:21px!important;
+  line-height:1.55!important;
+}
+body.siteLargeText .mainAccessBtn,
+body.siteLargeText .storageButton,
+body.siteLargeText .resetStorageButton{
+  font-size:20px!important;
+}
+body.siteLargeText .forestToolbar .tool,
+body.siteLargeText .treeSizeTools .tool,
+body.siteLargeText .gardenZoomPanel .forestToolbar .tool{
+  font-size:20px!important;
+}
+body.siteLargeText .card button,
+body.siteLargeText .modal button{
+  font-size:1.2em!important;
+}
 </style>
 </head>
 <body>
