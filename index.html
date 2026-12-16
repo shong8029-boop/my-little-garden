@@ -3760,6 +3760,7 @@ $("lifeStop").onclick=stopSpeech;
 /* Reading-size preference is saved on this device and can be changed at any time. */
 const LIFE_TEXT_SIZE_KEY="myLittleGarden.lifeTextLarge.v1";
 function setLifeTextLarge(enabled){
+  lifeTextLarge=!!enabled;
   const modal=$("lifeModal");
   const button=$("lifeTextSizeToggle");
   const mainButton=$("mainTextSizeToggle");
