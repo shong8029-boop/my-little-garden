@@ -4942,3 +4942,64 @@ if(hasSavedGarden){
 </script>
 </body>
 </html>
+
+/* Final responsive typography: compact mobile actions, larger desktop defaults, and a stronger zoom step. */
+@media(max-width:760px){
+  /* Keep mobile action buttons concise: show titles, hide their explanatory subtitles. */
+  .controls .action small{
+    display:none!important;
+  }
+}
+@media(min-width:761px){
+  body{font-size:17px!important}
+  .brandSub{font-size:18px!important;line-height:1.6!important}
+  .wallet{font-size:18px!important}
+  .wallet b{font-size:20px!important}
+  .mainAccessBtn{font-size:17px!important;min-height:50px!important}
+  .intro p{font-size:18px!important;line-height:1.7!important}
+  .intro h2{font-size:27px!important}
+  .statPill{font-size:17px!important}
+  .forestHint,.treeSizeTools span{font-size:18px!important;line-height:1.55!important}
+  .forestToolbar .tool,.treeSizeTools .tool{font-size:17px!important}
+  .primaryLifeCopy strong{font-size:31px!important}
+  .primaryLifeCopy small{font-size:18px!important;line-height:1.55!important}
+  .controls .action{font-size:22px!important;line-height:1.45!important}
+  .controls .action small{font-size:17px!important;line-height:1.5!important}
+  .inventoryHead h2{font-size:26px!important}
+  .speciesInfo b{font-size:18px!important}
+  .speciesInfo small{font-size:16px!important}
+  .storageStatus{font-size:14px!important}
+  .storageButton{font-size:15px!important}
+  .card h2{font-size:27px!important}
+  .card p,.card .storyBox,.card .endingBox{font-size:19px!important;line-height:1.7!important}
+  .card label,.card .choice{font-size:19px!important;line-height:1.55!important}
+
+  /* The enlarged setting is a clear second step on desktop. */
+  body.siteLargeText{font-size:19px!important}
+  body.siteLargeText .brandSub{font-size:21px!important}
+  body.siteLargeText .wallet{font-size:20px!important}
+  body.siteLargeText .wallet b{font-size:23px!important}
+  body.siteLargeText .mainAccessBtn{font-size:20px!important;min-height:56px!important}
+  body.siteLargeText .intro p{font-size:22px!important;line-height:1.75!important}
+  body.siteLargeText .intro h2{font-size:32px!important}
+  body.siteLargeText .statPill{font-size:20px!important}
+  body.siteLargeText .forestHint,
+  body.siteLargeText .treeSizeTools span{font-size:21px!important;line-height:1.6!important}
+  body.siteLargeText .forestToolbar .tool,
+  body.siteLargeText .treeSizeTools .tool{font-size:20px!important}
+  body.siteLargeText .primaryLifeCopy strong{font-size:36px!important}
+  body.siteLargeText .primaryLifeCopy small{font-size:21px!important}
+  body.siteLargeText .controls .action{font-size:27px!important;line-height:1.5!important}
+  body.siteLargeText .controls .action small{font-size:21px!important;line-height:1.55!important}
+  body.siteLargeText .inventoryHead h2{font-size:31px!important}
+  body.siteLargeText .speciesInfo b{font-size:22px!important}
+  body.siteLargeText .speciesInfo small{font-size:19px!important}
+  body.siteLargeText .storageStatus{font-size:17px!important}
+  body.siteLargeText .storageButton{font-size:18px!important}
+  body.siteLargeText .card h2{font-size:33px!important}
+  body.siteLargeText .card p,
+  body.siteLargeText .card .storyBox,
+  body.siteLargeText .card .endingBox{font-size:24px!important;line-height:1.75!important}
+  body.siteLargeText .card label,
+  body.siteLargeText .card .choice{font-size:23px!important;line-height:1.6!important}
+}
