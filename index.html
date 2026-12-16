@@ -2374,6 +2374,205 @@ body.siteLargeText .inventoryPanel .speciesInfo small{font-size:16px!important}
   body.siteLargeText .controls .action small{font-size:13px!important}
 }
 
+
+/* ===== Final contrast, deep-green typography and prominent main life action ===== */
+:root{--garden-ink:#214d35}
+body,.shell{color:var(--garden-ink)!important}
+.brandTitle{
+  color:#286343!important;
+  -webkit-text-stroke:1.25px #fff8e8!important;
+  paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(255,248,232,.9),0 3px 7px rgba(31,76,48,.18)!important;
+  font-weight:900!important;
+}
+.brandSub{color:#285b3d!important;font-weight:700!important}
+.storageStatus{
+  color:#285b3d!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.resetStorageButton{
+  background:#356f49!important;
+  color:#fff!important;
+  border:1px solid #285b3d!important;
+  border-radius:12px!important;
+  padding:9px 15px!important;
+  min-height:40px!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  box-shadow:0 3px 0 #204e34,0 5px 10px rgba(36,76,48,.18)!important;
+}
+.resetStorageButton:active{transform:translateY(2px);box-shadow:0 1px 0 #204e34!important}
+.stickyPointsBar .lifeWallet span{color:#214d35!important}
+.stickyPointsBar .lifeWallet b{color:#214d35!important}
+.mainAccessBtn{color:#214d35!important;font-weight:900!important}
+.forestHint,.intro p,.inventoryHead h2,.speciesInfo b,.speciesInfo small{color:#28583c!important}
+.tool{color:#28583c!important}
+
+/* All menu buttons use generous internal space, clear contrast and consistent depth. */
+.controls .action{
+  border:0!important;
+  color:#214d35!important;
+  background:#fffdf3!important;
+  box-shadow:0 4px 0 rgba(52,91,57,.22),0 7px 15px rgba(52,91,57,.12)!important;
+  font-weight:900!important;
+  text-align:center!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-direction:column!important;
+  gap:9px!important;
+  overflow-wrap:anywhere;
+}
+.controls .action small{
+  color:#365e43!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+.controls #shopBtn{background:#fff2d8!important;box-shadow:0 4px 0 #d9b978,0 7px 15px rgba(130,98,46,.14)!important}
+.controls #gardenSaveBtn{background:#fce9df!important;box-shadow:0 4px 0 #d9a990,0 7px 15px rgba(130,80,56,.12)!important}
+.controls #forestBoardBtn{background:#e4f1f5!important;box-shadow:0 4px 0 #a8cbd1,0 7px 15px rgba(48,105,120,.13)!important}
+.controls #collectionBtn{background:#f0eafa!important;box-shadow:0 4px 0 #c5b4dc,0 7px 15px rgba(91,67,130,.12)!important}
+.controls #infoLibraryBtn{background:#e7f3e5!important;box-shadow:0 4px 0 #b3d0a8,0 7px 15px rgba(55,105,57,.12)!important}
+.controls #guideBtn{background:#fff8e8!important;box-shadow:0 4px 0 #d9c69b,0 7px 15px rgba(130,105,55,.12)!important}
+
+/* The primary life action sits above the menu and is visibly larger than every other tile. */
+.controls #lifeBtn{
+  grid-column:1/-1!important;
+  min-height:174px!important;
+  height:auto!important;
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  gap:22px!important;
+  padding:22px clamp(20px,4vw,42px)!important;
+  border:0!important;
+  border-radius:23px!important;
+  background:linear-gradient(110deg,#e1f1d5 0%,#f4f5d9 100%)!important;
+  color:#1f5838!important;
+  box-shadow:0 6px 0 #a6c68e,0 10px 22px rgba(52,91,57,.16)!important;
+}
+.controls #lifeBtn .primaryLifeIcon{
+  flex:0 0 76px!important;
+  width:76px!important;
+  height:76px!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.68)!important;
+  font-size:43px!important;
+}
+.controls #lifeBtn .primaryLifeCopy{
+  align-items:flex-start!important;
+  text-align:left!important;
+  gap:8px!important;
+}
+.controls #lifeBtn .primaryLifeCopy strong{
+  color:#1f5838!important;
+  font-size:30px!important;
+  line-height:1.25!important;
+}
+.controls #lifeBtn .primaryLifeCopy small{
+  color:#365e43!important;
+  font-size:18px!important;
+  line-height:1.5!important;
+}
+.controls #lifeBtn .primaryLifeArrow{
+  display:block!important;
+  margin-left:auto!important;
+  color:#477c50!important;
+  font-size:32px!important;
+}
+
+/* Large-text mode enlarges content without making the menu cards cramped. */
+body.siteLargeText .controls #lifeBtn .primaryLifeCopy strong{font-size:34px!important}
+body.siteLargeText .controls #lifeBtn .primaryLifeCopy small{font-size:20px!important}
+body.siteLargeText .controls .action{font-size:25px!important}
+body.siteLargeText .controls .action small{font-size:18px!important}
+body.siteLargeText .resetStorageButton{font-size:16px!important;min-height:44px!important}
+
+@media(max-width:760px){
+  .top .brandTitle{
+    color:#286343!important;
+    -webkit-text-stroke:1.1px #fff8e8!important;
+    text-shadow:0 2px 0 rgba(255,248,232,.9),0 3px 6px rgba(31,76,48,.2)!important;
+    font-size:28px!important;
+  }
+  .top .brandSub{color:#285b3d!important;font-weight:700!important}
+  .top .storageControls{align-items:center;gap:9px}
+  .storageStatus{font-size:12px!important;color:#285b3d!important;font-weight:800!important}
+  .resetStorageButton{
+    min-height:42px!important;
+    padding:9px 16px!important;
+    border-radius:12px!important;
+    background:#356f49!important;
+    color:#fff!important;
+    font-size:14px!important;
+    box-shadow:0 3px 0 #204e34,0 5px 9px rgba(36,76,48,.18)!important;
+  }
+  .controls{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(138px,auto)!important;
+    gap:10px!important;
+  }
+  .controls .action{
+    min-height:138px!important;
+    height:100%!important;
+    padding:15px 10px!important;
+    border-radius:17px!important;
+    gap:9px!important;
+    font-size:18px!important;
+    line-height:1.35!important;
+    box-shadow:0 4px 0 rgba(52,91,57,.22),0 7px 13px rgba(52,91,57,.12)!important;
+  }
+  .controls .action small{font-size:14px!important;line-height:1.4!important}
+  .controls #lifeBtn{
+    grid-column:1/-1!important;
+    min-height:150px!important;
+    height:auto!important;
+    flex-direction:row!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:14px!important;
+    padding:18px 17px!important;
+    border-radius:19px!important;
+    box-shadow:0 5px 0 #a6c68e,0 8px 17px rgba(52,91,57,.15)!important;
+  }
+  .controls #lifeBtn .primaryLifeIcon{
+    flex:0 0 58px!important;
+    width:58px!important;
+    height:58px!important;
+    border-radius:17px!important;
+    font-size:34px!important;
+  }
+  .controls #lifeBtn .primaryLifeCopy{align-items:flex-start!important;gap:6px!important}
+  .controls #lifeBtn .primaryLifeCopy strong{font-size:24px!important;line-height:1.3!important}
+  .controls #lifeBtn .primaryLifeCopy small{font-size:15px!important;line-height:1.45!important}
+  .controls #lifeBtn .primaryLifeArrow{font-size:25px!important}
+  body.siteLargeText .controls .action{font-size:20px!important;min-height:142px!important}
+  body.siteLargeText .controls .action small{font-size:16px!important}
+  body.siteLargeText .controls #lifeBtn{min-height:158px!important}
+  body.siteLargeText .controls #lifeBtn .primaryLifeCopy strong{font-size:27px!important}
+  body.siteLargeText .controls #lifeBtn .primaryLifeCopy small{font-size:17px!important}
+  body.siteLargeText .top .brandTitle{font-size:30px!important}
+  body.siteLargeText .resetStorageButton{font-size:15px!important;min-height:44px!important}
+}
+@media(max-width:380px){
+  .controls{gap:8px!important}
+  .controls .action{min-height:132px!important;padding:13px 7px!important;font-size:16px!important}
+  .controls .action small{font-size:12px!important}
+  .controls #lifeBtn{min-height:142px!important;padding:15px 12px!important;gap:10px!important}
+  .controls #lifeBtn .primaryLifeIcon{flex-basis:50px!important;width:50px!important;height:50px!important;font-size:29px!important}
+  .controls #lifeBtn .primaryLifeCopy strong{font-size:21px!important}
+  .controls #lifeBtn .primaryLifeCopy small{font-size:13px!important}
+  body.siteLargeText .controls .action{font-size:18px!important}
+  body.siteLargeText .controls .action small{font-size:14px!important}
+  body.siteLargeText .controls #lifeBtn .primaryLifeCopy strong{font-size:23px!important}
+  body.siteLargeText .controls #lifeBtn .primaryLifeCopy small{font-size:14px!important}
+}
+
 </style>
 </head>
 <body>
