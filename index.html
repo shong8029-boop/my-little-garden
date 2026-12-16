@@ -1747,6 +1747,56 @@ body{
   .gardenZoomPanel .forestToolbar .tool{font-size:10px;padding:6px 6px}
 }
 
+
+/* Main screen: keep the garden visible, move editing tools behind one button. */
+.top{flex-wrap:wrap}
+.top .brand{order:0;flex:1 1 auto}
+.top .wallet{order:1}
+.mainAccessBar{
+  order:2;flex:1 1 100%;display:flex;align-items:center;justify-content:flex-start;
+  gap:8px;flex-wrap:wrap;padding:1px 0 0;
+}
+.mainAccessBtn{
+  min-height:38px;padding:8px 13px;border:2px solid rgba(255,255,255,.92);
+  border-radius:999px;background:#fff8e8;color:#52744e;font-size:13px;
+  font-weight:900;box-shadow:0 3px 0 rgba(57,91,58,.18);cursor:pointer;
+}
+.mainAccessBtn[aria-pressed="true"]{background:#dceecb;border-color:#c7dfb8}
+.mainStopAccessBtn{background:rgba(255,255,255,.18);color:#fff}
+.mobileGardenDecorBtn{
+  display:none;width:100%;min-height:49px;margin:10px 0 0;padding:11px 16px;
+  border:2px solid #fff;border-radius:16px;background:#fff8e8;color:#54774f;
+  font-size:16px;font-weight:900;box-shadow:0 4px 0 #b8cda7;
+}
+@media(max-width:760px){
+  .top .brand{flex:1 1 100%}
+  .top .wallet{flex:1 1 auto}
+  .mainAccessBar{gap:7px;padding:2px 0 3px}
+  .mainAccessBtn{min-height:42px;padding:9px 12px;font-size:14px}
+  .top .storageControls{order:3;width:100%;justify-content:flex-start;margin:0}
+  .forestWrap > .forestToolbar,.forestWrap > .treeSizeTools{display:none!important}
+  .forestWrap{margin-top:9px!important;padding:9px!important}
+  .forestWrap > .forestScene{margin:0!important}
+  .mobileGardenDecorBtn{display:block}
+  .intro{margin-top:8px!important;padding:10px 13px!important}
+}
+@media(max-width:380px){
+  .mainAccessBar{gap:5px}
+  .mainAccessBtn{font-size:12px;padding:8px 9px}
+  .mobileGardenDecorBtn{font-size:15px}
+}
+body.siteLargeText .brandSub{font-size:15px!important;line-height:1.55!important}
+body.siteLargeText .mainAccessBtn{font-size:15px!important;min-height:44px}
+body.siteLargeText .statPill{font-size:15px!important}
+body.siteLargeText .primaryLifeCopy strong{font-size:28px!important}
+body.siteLargeText .primaryLifeCopy small{font-size:16px!important}
+body.siteLargeText .action{font-size:20px!important}
+body.siteLargeText .action small{font-size:15px!important}
+body.siteLargeText .inventoryHead h2{font-size:22px!important}
+body.siteLargeText .speciesInfo b{font-size:15px!important}
+body.siteLargeText .speciesInfo small{font-size:13px!important}
+body.siteLargeText .mobileGardenDecorBtn{font-size:18px!important}
+
 </style>
 </head>
 <body>
@@ -1788,15 +1838,12 @@ body{
     <span>💗 연결 <b id="heartPoints">0</b></span>
     <span>☀️ 건강 <b id="sunPoints">0</b></span>
   </div>
-</header>
-
-<section class="intro">
-  <span id="gardenNameDisplay" hidden>내 정원</span>
-  <div class="stats">
-    <span class="statPill">🌳 나무 <b id="treeCount">0</b>그루</span>
-    <span class="statPill">🎨 장식 <b id="decorCount">0</b>개</span>
+  <div class="mainAccessBar" aria-label="화면 읽기 및 글씨 크기 설정">
+    <button type="button" class="mainAccessBtn" id="mainTextSizeToggle" aria-pressed="false">가+ 글씨 크게 보기</button>
+    <button type="button" class="mainAccessBtn" id="mainReadBtn">🔊 읽어주기</button>
+    <button type="button" class="mainAccessBtn mainStopAccessBtn" id="mainStopBtn">⏹ 멈추기</button>
   </div>
-</section>
+</header>
 
 <section class="forestWrap">
   <div class="forestToolbar">
@@ -1804,7 +1851,7 @@ body{
       <button class="tool active" id="dragToggle">✋ 정원 배치</button>
       <button class="tool" id="autoArrange">↺ 정원 정돈</button>
       <button class="tool" id="nudgeBtn">⌨ 미세 조정</button>
-      <button class="tool" id="openGardenZoom" type="button">⛶ 정원 크게 보기</button>
+      <button class="tool" id="openGardenZoom" type="button">🌷 정원 꾸미기</button>
     </div>
     <div class="forestHint">나무와 장식을 섬 위에 끌어 놓아 나만의 정원을 만들어보세요.</div>
   </div>
@@ -1815,6 +1862,15 @@ body{
     <button type="button" class="tool" id="treeSizeReset" disabled>기본 크기</button>
   </div>
   <div class="forestScene" id="forestScene"></div>
+  <button type="button" class="mobileGardenDecorBtn" id="openGardenDecor">🌷 정원 꾸미기</button>
+</section>
+
+<section class="intro">
+  <span id="gardenNameDisplay" hidden>내 정원</span>
+  <div class="stats">
+    <span class="statPill">🌳 나무 <b id="treeCount">0</b>그루</span>
+    <span class="statPill">🎨 장식 <b id="decorCount">0</b>개</span>
+  </div>
 </section>
 
 <div class="gardenZoomModal" id="gardenZoomModal" aria-label="정원 크게 보기">
@@ -1853,10 +1909,6 @@ body{
 
 
 
-<div class="tabAudio" style="padding:10px 20px 0;background:#9fc4a7;margin:0">
-  <button type="button" class="mini" id="mainReadBtn">🔊 현재 화면 읽어주기</button>
-  <button type="button" class="mini" id="mainStopBtn">⏹ 멈추기</button>
-</div>
 <section class="controls">
   <button class="action" id="shopBtn">🛍 정원 꾸미기<small>시도·연결·건강으로 구매</small></button>
   <button class="action" id="gardenSaveBtn">📷 정원 기록하기<small>현재 나만의 섬 정원 저장</small></button>
@@ -3144,11 +3196,15 @@ document.addEventListener("click",event=>{
 });
 
 $("mainReadBtn").onclick=()=>{
-  const intro=document.querySelector(".intro")?.innerText||"";
+  const description=document.querySelector(".brandSub")?.innerText||"";
+  const points=document.querySelector(".lifeWallet")?.innerText||"";
+  const gardenStats=document.querySelector(".intro")?.innerText||"";
+  const lifeButton=$("lifeBtn")?.innerText||"";
   const controls=document.querySelector(".controls")?.innerText||"";
   const inventoryText=document.querySelector(".inventoryPanel")?.innerText||"";
-  speakText(`${intro}. 메뉴는 다음과 같습니다. ${controls}. ${inventoryText}`, $("mainReadBtn"));
-};
+  const spoken=["나의 작은 정원",description,"현재 포인트",points,lifeButton,gardenStats,"메뉴는 다음과 같습니다",controls,inventoryText].join(". ");
+  speakText(spoken,$("mainReadBtn"));
+}
 $("mainStopBtn").onclick=stopSpeech;
 
 document.querySelectorAll(".closeBtn").forEach(btn=>{
@@ -3296,6 +3352,7 @@ function closeGardenZoom(){
   gardenZoomLevel=1;gardenZoomPanX=0;gardenZoomPanY=0;
 }
 $("openGardenZoom")?.addEventListener("click",openGardenZoom);
+$("openGardenDecor")?.addEventListener("click",openGardenZoom);
 $("closeGardenZoom")?.addEventListener("click",closeGardenZoom);
 $("editGardenNameInZoom")?.addEventListener("click",openGardenNameEditor);
 $("gardenZoomIn")?.addEventListener("click",()=>setGardenZoom(gardenZoomLevel+0.25));
@@ -3705,20 +3762,22 @@ const LIFE_TEXT_SIZE_KEY="myLittleGarden.lifeTextLarge.v1";
 function setLifeTextLarge(enabled){
   const modal=$("lifeModal");
   const button=$("lifeTextSizeToggle");
-  if(!modal)return;
-  modal.classList.toggle("lifeLargeText",!!enabled);
-  if(button){
-    button.setAttribute("aria-pressed",enabled?"true":"false");
-    button.setAttribute("aria-label",enabled?"기본 글씨 크기로 보기":"글씨 크게 보기");
-    button.textContent=enabled?"가−":"가+";
-    button.title=enabled?"기본 글씨 크기":"글씨 크게 보기";
-  }
+  const mainButton=$("mainTextSizeToggle");
+  if(modal)modal.classList.toggle("lifeLargeText",!!enabled);
+  document.body.classList.toggle("siteLargeText",!!enabled);
+  [button,mainButton].filter(Boolean).forEach((target)=>{
+    target.setAttribute("aria-pressed",enabled?"true":"false");
+    target.setAttribute("aria-label",enabled?"기본 글씨 크기로 보기":"글씨 크게 보기");
+    target.textContent=enabled?"가− 글씨 기본 크기":"가+ 글씨 크게 보기";
+    target.title=enabled?"기본 글씨 크기":"글씨 크게 보기";
+  });
   try{localStorage.setItem(LIFE_TEXT_SIZE_KEY,enabled?"true":"false")}catch(e){}
 }
 let lifeTextLarge=false;
 try{lifeTextLarge=localStorage.getItem(LIFE_TEXT_SIZE_KEY)==="true"}catch(e){}
 setLifeTextLarge(lifeTextLarge);
-$("lifeTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!$("lifeModal").classList.contains("lifeLargeText")));
+$("lifeTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!lifeTextLarge));
+$("mainTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!lifeTextLarge));
 
 $("quitLife").onclick=()=>{stopSpeech();$("lifeModal").classList.remove("show");currentLife=null;state=null;nodeId=null;saveBrowserState(false);toast("이번 인생은 중간에 멈췄어요.")};
 $("infoLibraryBtn").onclick=()=>{renderInfoLibrary("all");$("infoLibraryModal").classList.add("show")};
