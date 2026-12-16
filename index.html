@@ -2600,32 +2600,75 @@ body.siteLargeText .resetStorageButton{font-size:16px!important;min-height:44px!
 #forestScene .forestObject.tree:before,
 #forestScene .forestObject.tree:after{display:none!important;content:none!important}
 
+
+/* Clean header finish: no mascot, no title outline, no cloud overlays, flat colors. */
+body{
+  background:#c6e4ed!important;
+}
+.shell{
+  background:#f8f3df!important;
+}
+.top{
+  position:relative!important;
+  background:#9ed5e9!important;
+  border-bottom:0!important;
+}
+.top:before,
+.top:after{
+  display:none!important;
+  content:none!important;
+}
+.top .storageControls{
+  position:relative!important;
+  z-index:5!important;
+}
+.top .brand{
+  gap:0!important;
+}
+.top .brandWords{
+  gap:5px!important;
+}
+.brandTitle,
+.top .brandTitle,
+body.siteLargeText .brandTitle,
+body.siteLargeText .top .brandTitle{
+  color:#285b3d!important;
+  -webkit-text-stroke:0!important;
+  -webkit-text-fill-color:#285b3d!important;
+  paint-order:normal!important;
+  text-shadow:none!important;
+  filter:none!important;
+  font-weight:900!important;
+}
+.brandSub{
+  color:#285b3d!important;
+}
+@media(max-width:760px){
+  .top .brand{width:100%;min-height:0!important}
+  .top .brandWords{width:100%;gap:5px!important}
+  .top .brandTitle,
+  body.siteLargeText .top .brandTitle{
+    font-size:28px!important;
+    line-height:1.25!important;
+    letter-spacing:-.6px!important;
+  }
+  .top .storageControls{
+    width:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:10px!important;
+    margin:0!important;
+    z-index:5!important;
+  }
+}
+
 </style>
 </head>
 <body>
 <div class="app"><div class="shell">
 <header class="top">
   <div class="brand">
-    <div class="brandMascot">
-      <svg viewBox="0 0 100 104" role="img" aria-label="새싹 정원 캐릭터">
-        <defs>
-          <linearGradient id="mascotHead" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ce"/><stop offset="1" stop-color="#e9b875"/></linearGradient>
-          <linearGradient id="mascotBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5a66e"/><stop offset="1" stop-color="#df754e"/></linearGradient>
-          <linearGradient id="mascotLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8db69"/><stop offset="1" stop-color="#4d9b58"/></linearGradient>
-        </defs>
-        <ellipse cx="50" cy="96" rx="30" ry="6" fill="#477f6844"/>
-        <path d="M50 28 C27 3 16 18 25 34 C33 45 45 42 50 34Z" fill="url(#mascotLeaf)" stroke="#4c9853" stroke-width="2"/>
-        <path d="M51 31 C57 3 83 8 76 29 C72 40 60 42 51 36Z" fill="#7fc45c" stroke="#4c9853" stroke-width="2"/>
-        <path d="M49 30 Q51 18 61 13" stroke="#d9f0a0" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M28 52 C28 36 39 29 51 29 C66 29 76 39 76 54 L74 76 C72 87 61 91 51 91 C38 91 27 84 26 72Z" fill="url(#mascotHead)" stroke="#c48c58" stroke-width="2"/>
-        <ellipse cx="41" cy="60" rx="3" ry="4" fill="#54453b"/><ellipse cx="61" cy="60" rx="3" ry="4" fill="#54453b"/>
-        <path d="M44 70 Q51 77 58 70" stroke="#9b6250" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="34" cy="68" rx="5" ry="3" fill="#ef9b83" opacity=".8"/><ellipse cx="68" cy="68" rx="5" ry="3" fill="#ef9b83" opacity=".8"/>
-        <path d="M32 84 Q50 77 70 84 L75 96 L27 96Z" fill="url(#mascotBody)" stroke="#b95d48" stroke-width="2"/>
-        <path d="M38 86 L38 95 M63 86 L63 95" stroke="#ffe2aa" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="22" cy="47" r="4" fill="#fff7d8"/><circle cx="80" cy="48" r="3" fill="#fff7d8"/>
-      </svg>
-    </div>
     <div class="brandWords">
       
       <div class="brandTitle">나의 작은 정원</div>
