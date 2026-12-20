@@ -3079,6 +3079,14 @@ body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
  #lifeModal .lifeScene,#lifeModal .lifeScene *{color:#28543a!important}
  #lifeModal.lifeLargeText .lifeSpeakerTools button{font-size:15px!important}
 }
+
+/* Only life-play title, visible tree and normal font weight. */
+#lifeModal .lifeTitleRow{display:flex;align-items:center;gap:8px;min-width:0}
+#lifeModal .lifeTitleRow .lifeMiniTree{position:static!important;display:block!important;flex:0 0 48px!important;width:48px!important;height:54px!important;opacity:1!important;transform:none!important}
+#lifeModal .lifeTitleRow .lifeMiniTree svg{display:block!important;width:100%!important;height:100%!important;opacity:1!important;visibility:visible!important}
+#lifeModal .lifeTitleRow .lifeSpeakerName{padding-left:0!important;font-size:23px!important;line-height:1.3!important}
+#lifeModal.lifeLargeText .lifeTitleRow .lifeSpeakerName{font-size:27px!important}
+#lifeModal .lifeSpeakerName,#lifeModal .lifeChapterText,#lifeModal .lifeStoryText,#lifeModal .lifeSpeechFoot,#lifeModal .lifeChoices .choice,#lifeModal .lifeSpeakerTools button,#lifeModal .lifeHud button,#lifeModal .lifeHudPoints span,#lifeModal .lifeHudPoints b,#lifeModal #infoSlot .infoBannerHeading,#lifeModal #infoSlot .infoCardMini{font-weight:400!important}
 </style>
 </head>
 <body>
@@ -3275,9 +3283,8 @@ body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
   </div>
 
   <div class="lifeSpeechPanel">
-    <div class="lifeMiniTree" id="lifeMiniTree" aria-hidden="true"></div>
     <div class="lifeSpeakerLine">
-      <span class="lifeSpeakerName" id="lifeTitle"></span>
+      <div class="lifeTitleRow"><div class="lifeMiniTree" id="lifeMiniTree" aria-hidden="true"></div><span class="lifeSpeakerName" id="lifeTitle"></span></div>
       <div class="lifeSpeakerTools">
         <button class="lifeVoiceButton" id="lifeSpeak" type="button" aria-label="상황과 선택지 읽어주기">🔊 읽어주기</button>
         <button class="lifeVoiceStop" id="lifeStop" type="button">⏹ 멈추기</button>
