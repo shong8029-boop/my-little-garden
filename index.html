@@ -3068,27 +3068,15 @@ body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
  body.siteLargeText #collectionModal .lifeCard .editLife{font-size:19px!important}
 }
 
-/* Mobile life play: quiet, consistent typography and a compact illustrated heading. */
+/* Only requested mobile life screen changes. */
 @media(max-width:760px){
- #lifeModal .lifeScene{background:#FFFAF4!important}
- #lifeModal .lifeBackdrop{display:none!important}
- #lifeModal .lifeSpeechPanel{background:#fff!important;border:1px solid #e0e7dc!important;box-shadow:none!important;padding:10px!important;border-radius:16px!important}
  #lifeModal .lifeIntroText{display:none!important}
- #lifeModal .lifeSpeakerLine{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;background:#fff!important;position:relative!important}
- #lifeModal .lifeMiniTree{position:absolute!important;left:12px!important;right:auto!important;top:10px!important;transform:none!important;width:40px!important;height:45px!important;opacity:1!important;z-index:2!important}
- #lifeModal .lifeSpeakerName{background:transparent!important;border:0!important;box-shadow:none!important;padding:5px 0 5px 48px!important;min-height:45px!important;font-size:20px!important;border-radius:0!important}
+ #lifeModal .lifeSpeakerLine{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+ #lifeModal .lifeMiniTree{left:12px!important;right:auto!important;top:10px!important;transform:none!important;width:40px!important;height:45px!important;opacity:1!important;z-index:2!important}
+ #lifeModal .lifeSpeakerName{padding-left:48px!important;min-height:45px!important;background:transparent!important;box-shadow:none!important;border:0!important}
  #lifeModal .lifeSpeakerTools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;width:100%!important}
- #lifeModal .lifeSpeakerTools button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;min-height:44px!important;padding:5px 2px!important;border:1px solid #d9e3d5!important;border-radius:9px!important;background:#edf3e8!important;box-shadow:none!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important}
- #lifeModal .lifeSpeakerTools button[aria-pressed="true"]{background:#d5e5d0!important}
- #lifeModal .lifeChapterText{font-size:19px!important;margin:8px 0 5px!important}
- #lifeModal .lifeStoryText{font-size:16px!important;line-height:1.55!important}
- #lifeModal .lifeSpeechFoot{border:0!important;margin-top:5px!important;padding-top:0!important}
- #lifeModal .lifeChoices .choice{background:#edf3e8!important;border:1px solid #d9e3d5!important;box-shadow:none!important;border-radius:12px!important;font-weight:600!important}
- #lifeModal #infoSlot .infoBanner,#lifeModal #infoSlot .infoCardMini{background:#f4f6f0!important;border-color:#d9e3d5!important;box-shadow:none!important}
- #lifeModal .lifeScene,#lifeModal .lifeScene *{color:#28543a!important;text-shadow:none!important}
- #lifeModal.lifeLargeText .lifeStoryText{font-size:20px!important}
- #lifeModal.lifeLargeText .lifeChapterText{font-size:23px!important}
- #lifeModal.lifeLargeText .lifeSpeakerName{font-size:23px!important}
+ #lifeModal .lifeSpeakerTools button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;min-height:40px!important;padding:4px 2px!important;font-size:13px!important;line-height:1.25!important;border-radius:12px!important;white-space:normal!important}
+ #lifeModal .lifeScene,#lifeModal .lifeScene *{color:#28543a!important}
  #lifeModal.lifeLargeText .lifeSpeakerTools button{font-size:15px!important}
 }
 </style>
@@ -3292,8 +3280,8 @@ body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
       <span class="lifeSpeakerName" id="lifeTitle"></span>
       <div class="lifeSpeakerTools">
         <button class="lifeVoiceButton" id="lifeSpeak" type="button" aria-label="상황과 선택지 읽어주기">🔊 읽어주기</button>
-        <button class="lifeTextSizeButton" id="lifeTextSizeToggle" type="button" aria-label="글씨 크게 보기" aria-pressed="false">가+ 글씨 크게</button>
         <button class="lifeVoiceStop" id="lifeStop" type="button">⏹ 멈추기</button>
+        <button class="lifeTextSizeButton" id="lifeTextSizeToggle" type="button" aria-label="글씨 크게 보기" aria-pressed="false">가+ 글씨 크게</button>
       </div>
     </div>
     <div class="lifeIntroText" id="lifeIntro"></div>
