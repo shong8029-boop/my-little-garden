@@ -3087,6 +3087,38 @@ body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
 #lifeModal .lifeTitleRow .lifeSpeakerName{padding-left:0!important;font-size:23px!important;line-height:1.3!important}
 #lifeModal.lifeLargeText .lifeTitleRow .lifeSpeakerName{font-size:27px!important}
 #lifeModal .lifeSpeakerName,#lifeModal .lifeChapterText,#lifeModal .lifeStoryText,#lifeModal .lifeSpeechFoot,#lifeModal .lifeChoices .choice,#lifeModal .lifeSpeakerTools button,#lifeModal .lifeHud button,#lifeModal .lifeHudPoints span,#lifeModal .lifeHudPoints b,#lifeModal #infoSlot .infoBannerHeading,#lifeModal #infoSlot .infoCardMini{font-weight:400!important}
+
+/* Match only the three life-play accessibility buttons. */
+#lifeModal .lifeSpeakerTools #lifeSpeak,
+#lifeModal .lifeSpeakerTools #lifeStop,
+#lifeModal .lifeSpeakerTools #lifeTextSizeToggle{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:100%!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:5px 3px!important;
+  border:1px solid #dbe3d4!important;
+  border-radius:12px!important;
+  background:#FFFAF4!important;
+  color:#28543a!important;
+  box-shadow:none!important;
+  font-family:inherit!important;
+  font-size:14px!important;
+  font-weight:400!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+#lifeModal.lifeLargeText .lifeSpeakerTools #lifeSpeak,
+#lifeModal.lifeLargeText .lifeSpeakerTools #lifeStop,
+#lifeModal.lifeLargeText .lifeSpeakerTools #lifeTextSizeToggle{
+  font-size:16px!important;
+}
 </style>
 </head>
 <body>
