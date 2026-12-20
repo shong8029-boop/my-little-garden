@@ -3027,6 +3027,19 @@ header.top{
  #lifeModal .lifeChoices .choice{min-height:44px!important;padding:7px 10px!important;line-height:1.35!important;font-size:16px!important}
  body.siteLargeText #lifeModal .lifeChoices .choice{font-size:19px!important;min-height:48px!important}
 }
+
+/* Life introduction: full-width two-column profile and explicit audio controls. */
+#lifeIntroModal .lifeIntroHero{display:flex!important;align-items:center!important;gap:10px!important}
+#lifeIntroModal .lifeIntroArt{width:48px!important;min-width:48px!important;flex:0 0 48px!important}
+#lifeIntroModal .lifeIntroArt .treeArt{max-height:56px!important}
+#lifeIntroModal .lifeIntroHeading{flex:1;min-width:0}
+#lifeIntroModal .lifeIntroHeading h2{margin:0!important}
+#lifeIntroModal .lifeIntroMeta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+#lifeIntroModal .lifeIntroColumn{display:flex;flex-direction:column;gap:5px;min-width:0}
+#lifeIntroModal .lifeIntroMeta span{white-space:normal!important;overflow-wrap:anywhere;padding:6px 8px!important}
+#lifeIntroModal .lifeIntroAudio{display:flex!important;visibility:visible!important;gap:8px;margin:8px 0!important}
+#lifeIntroModal .lifeIntroAudio button{display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #9fbe99;border-radius:10px;background:#eef7e9;color:#28543a;font-size:16px!important;font-weight:800;cursor:pointer}
+@media(max-width:760px){#lifeIntroModal .lifeIntroMeta span{font-size:13px!important;line-height:1.4!important}}
 </style>
 </head>
 <body>
@@ -3173,12 +3186,10 @@ header.top{
   <div class="lifeIntroEyebrow">새로운 인생이 시작됩니다</div>
   <div class="lifeIntroHero">
     <div class="lifeIntroArt" id="lifeIntroArt"></div>
-    <div class="lifeIntroHeading">
-      <h2 id="lifeIntroName"></h2>
-      <div class="lifeIntroMeta" id="lifeIntroMeta"></div>
-    </div>
+    <div class="lifeIntroHeading"><h2 id="lifeIntroName"></h2></div>
   </div>
-  <div class="tabAudio"><button type="button" class="mini tabReadBtn">🔊 읽어주기</button><button type="button" class="mini tabStopBtn">⏹ 멈추기</button></div>
+  <div class="lifeIntroAudio"><button type="button" id="lifeIntroSpeak">🔊 읽어주기</button><button type="button" id="lifeIntroStop">⏹ 멈추기</button></div>
+  <div class="lifeIntroMeta" id="lifeIntroMeta"></div>
   <div class="lifeIntroStory" id="lifeIntroStory"></div>
   <p class="lifeIntroNote">어떤 선택을 하든 괜찮습니다. 이 삶을 천천히 살아보세요.</p>
   <button class="closeBtn lifeBeginBtn" id="beginLifeBtn">이 인생 살아보기</button>
@@ -4770,7 +4781,7 @@ function renderLifeIntro(){
   $("lifeIntroName").textContent=currentLife.name+"의 인생";
   const p=currentLife.profile||{};
   const fields=[["나이",p.age],["성별",p.gender],["거주지",p.location],["직업",p.job],["가족·관계",p.family],["건강·상황",p.health],["소득",p.income]].filter(x=>x[1]);
-  $("lifeIntroMeta").innerHTML=fields.map(([k,v])=>`<span><b>${escapeHtml(k)}</b> · ${escapeHtml(v)}</span>`).join("");
+  $("lifeIntroMeta").innerHTML=[fields.filter(([k])=>["나이","성별","거주지","직업"].includes(k)),fields.filter(([k])=>!["나이","성별","거주지","직업"].includes(k))].map(group=>`<div class="lifeIntroColumn">${group.map(([k,v])=>`<span><b>${escapeHtml(k)}</b> · ${escapeHtml(v)}</span>`).join("")}</div>`).join("");
   $("lifeIntroStory").textContent=currentLife.intro;
 }
 function startRandomLife(){
@@ -4788,13 +4799,17 @@ function startRandomLife(){
   $("lifeIntroModal").classList.add("show");
   saveBrowserState(false);
 }
+$("lifeIntroSpeak").onclick=()=>{speakText([$("lifeIntroName").textContent,$("lifeIntroMeta").innerText,$("lifeIntroStory").textContent].join(". "));};
+$("lifeIntroStop").onclick=stopSpeech;
 $("beginLifeBtn").onclick=()=>{
+  stopSpeech();
   if(!currentLife||!state)return;
   $("lifeIntroModal").classList.remove("show");
   $("lifeModal").classList.add("show");
   renderLife();
 };
 $("cancelLifeIntro").onclick=()=>{
+  stopSpeech();
   $("lifeIntroModal").classList.remove("show");
   currentLife=null;state=null;nodeId=null;
   saveBrowserState(false);
