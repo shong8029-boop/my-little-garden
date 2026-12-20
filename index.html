@@ -3040,6 +3040,13 @@ header.top{
 #lifeIntroModal .lifeIntroAudio{display:flex!important;visibility:visible!important;gap:8px;margin:8px 0!important}
 #lifeIntroModal .lifeIntroAudio button{display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #9fbe99;border-radius:10px;background:#eef7e9;color:#28543a;font-size:16px!important;font-weight:800;cursor:pointer}
 @media(max-width:760px){#lifeIntroModal .lifeIntroMeta span{font-size:13px!important;line-height:1.4!important}}
+
+#lifeIntroModal .lifeIntroAudio{flex-wrap:wrap!important}
+body.siteLargeText #lifeIntroModal .lifeIntroMeta span{font-size:18px!important;line-height:1.45!important}
+body.siteLargeText #lifeIntroModal .lifeIntroStory{font-size:21px!important;line-height:1.55!important}
+body.siteLargeText #lifeIntroModal .lifeIntroAudio button{font-size:18px!important}
+body.siteLargeText #lifeIntroModal .closeBtn{font-size:20px!important}
+body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
 </style>
 </head>
 <body>
@@ -3188,7 +3195,7 @@ header.top{
     <div class="lifeIntroArt" id="lifeIntroArt"></div>
     <div class="lifeIntroHeading"><h2 id="lifeIntroName"></h2></div>
   </div>
-  <div class="lifeIntroAudio"><button type="button" id="lifeIntroSpeak">🔊 읽어주기</button><button type="button" id="lifeIntroStop">⏹ 멈추기</button></div>
+  <div class="lifeIntroAudio"><button type="button" id="lifeIntroTextToggle" aria-pressed="false">가+ 글씨 크게 보기</button><button type="button" id="lifeIntroSpeak">🔊 읽어주기</button><button type="button" id="lifeIntroStop">⏹ 멈추기</button></div>
   <div class="lifeIntroMeta" id="lifeIntroMeta"></div>
   <div class="lifeIntroStory" id="lifeIntroStory"></div>
   <p class="lifeIntroNote">어떤 선택을 하든 괜찮습니다. 이 삶을 천천히 살아보세요.</p>
@@ -4781,7 +4788,7 @@ function renderLifeIntro(){
   $("lifeIntroName").textContent=currentLife.name+"의 인생";
   const p=currentLife.profile||{};
   const fields=[["나이",p.age],["성별",p.gender],["거주지",p.location],["직업",p.job],["가족·관계",p.family],["건강·상황",p.health],["소득",p.income]].filter(x=>x[1]);
-  $("lifeIntroMeta").innerHTML=[fields.filter(([k])=>["나이","성별","거주지","직업"].includes(k)),fields.filter(([k])=>!["나이","성별","거주지","직업"].includes(k))].map(group=>`<div class="lifeIntroColumn">${group.map(([k,v])=>`<span><b>${escapeHtml(k)}</b> · ${escapeHtml(v)}</span>`).join("")}</div>`).join("");
+  $("lifeIntroMeta").innerHTML=[fields.slice(0,Math.ceil(fields.length/2)),fields.slice(Math.ceil(fields.length/2))].map(group=>`<div class="lifeIntroColumn">${group.map(([k,v])=>`<span><b>${escapeHtml(k)}</b> · ${escapeHtml(v)}</span>`).join("")}</div>`).join("");
   $("lifeIntroStory").textContent=currentLife.intro;
 }
 function startRandomLife(){
@@ -4991,7 +4998,7 @@ function setLifeTextLarge(enabled){
   const mainButton=$("mainTextSizeToggle");
   if(modal)modal.classList.toggle("lifeLargeText",!!enabled);
   document.body.classList.toggle("siteLargeText",!!enabled);
-  [button,mainButton].filter(Boolean).forEach((target)=>{
+  [button,mainButton,$("lifeIntroTextToggle")].filter(Boolean).forEach((target)=>{
     target.setAttribute("aria-pressed",enabled?"true":"false");
     target.setAttribute("aria-label",enabled?"기본 글씨 크기로 보기":"글씨 크게 보기");
     target.textContent=enabled?"가− 글씨 기본 크기":"가+ 글씨 크게 보기";
@@ -5002,6 +5009,7 @@ function setLifeTextLarge(enabled){
 let lifeTextLarge=false;
 try{lifeTextLarge=localStorage.getItem(LIFE_TEXT_SIZE_KEY)==="true"}catch(e){}
 setLifeTextLarge(lifeTextLarge);
+$("lifeIntroTextToggle").addEventListener("click",()=>setLifeTextLarge(!lifeTextLarge));
 $("lifeTextSizeToggle")?.addEventListener("click",()=>setLifeTextLarge(!lifeTextLarge));
 $("mainTextSizeToggle")?.addEventListener("click",()=>{
   setLifeTextLarge(!lifeTextLarge);
