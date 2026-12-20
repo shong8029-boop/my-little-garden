@@ -3119,6 +3119,28 @@ body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
 #lifeModal.lifeLargeText .lifeSpeakerTools #lifeTextSizeToggle{
   font-size:16px!important;
 }
+
+/* Mobile life play: restore heading/button emphasis, keep narrative normal,
+   and give text breathing room without changing the existing palette or artwork. */
+@media(max-width:760px){
+ #lifeModal .lifeScene{padding:10px 14px!important;gap:9px!important}
+ #lifeModal .lifeSpeechPanel{padding:13px 15px!important}
+ #lifeModal .lifeSpeakerLine{gap:8px!important;margin-bottom:10px!important}
+ #lifeModal .lifeTitleRow .lifeSpeakerName{font-weight:700!important}
+ #lifeModal .lifeChapterText{font-weight:700!important;margin:8px 0!important}
+ #lifeModal .lifeStoryText{font-weight:400!important}
+ #lifeModal .lifeSpeechFoot{font-weight:700!important;margin-top:10px!important;padding-top:7px!important}
+ #lifeModal .lifeChoices .choice{font-weight:700!important;padding:9px 13px!important}
+ #lifeModal .lifeChoices{gap:8px!important}
+ #lifeModal .lifeSpeakerTools #lifeSpeak,
+ #lifeModal .lifeSpeakerTools #lifeStop,
+ #lifeModal .lifeSpeakerTools #lifeTextSizeToggle{font-weight:700!important}
+ #lifeModal .lifeHud button,#lifeModal .lifeHudPoints span,#lifeModal .lifeHudPoints b,
+ #lifeModal #infoSlot .infoBannerHeading,#lifeModal #infoSlot .infoCardMini{font-weight:700!important}
+ body:not(.siteLargeText) #lifeModal .lifeChapterText{font-size:18px!important;line-height:1.4!important}
+ body:not(.siteLargeText) #lifeModal .lifeStoryText{font-size:16px!important;line-height:1.6!important}
+ body:not(.siteLargeText) #lifeModal .lifeChoices .choice{font-size:15px!important;line-height:1.45!important;min-height:44px!important}
+}
 </style>
 </head>
 <body>
