@@ -3047,6 +3047,26 @@ body.siteLargeText #lifeIntroModal .lifeIntroStory{font-size:21px!important;line
 body.siteLargeText #lifeIntroModal .lifeIntroAudio button{font-size:18px!important}
 body.siteLargeText #lifeIntroModal .closeBtn{font-size:20px!important}
 body.siteLargeText #lifeIntroModal .lifeIntroEyebrow{font-size:16px!important}
+
+/* Mobile life archive: keep summaries readable without a third narrow column. */
+@media(max-width:760px){
+ #collectionModal.modal{padding:10px!important}
+ #collectionModal .card{box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;padding:14px!important;overflow-x:hidden!important}
+ #collectionModal .lifeArchive{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #collectionModal .lifeCard{grid-template-columns:52px minmax(0,1fr)!important;gap:8px 10px!important;align-items:start!important;padding:11px!important;min-width:0!important}
+ #collectionModal .lifeCard > div:first-child{grid-column:1;grid-row:1;min-width:0}
+ #collectionModal .lifeCard > div:nth-child(2){grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+ #collectionModal .lifeCard svg{width:48px!important;height:60px!important;max-width:100%!important}
+ #collectionModal .lifeCard h3{font-size:17px!important;line-height:1.4!important}
+ #collectionModal .lifeCard .oneLine{font-size:15px!important;line-height:1.55!important}
+ #collectionModal .lifeCard .speciesName{font-size:12px!important}
+ #collectionModal .lifeCard .editLife{grid-column:1/-1;grid-row:2;justify-self:stretch;min-height:44px;font-size:15px!important;white-space:normal!important}
+ body.siteLargeText #collectionModal .lifeCard h3{font-size:21px!important}
+ body.siteLargeText #collectionModal .lifeCard .oneLine{font-size:19px!important}
+ body.siteLargeText #collectionModal .lifeCard .speciesName,
+ body.siteLargeText #collectionModal .lifeCard .customLine{font-size:16px!important}
+ body.siteLargeText #collectionModal .lifeCard .editLife{font-size:19px!important}
+}
 </style>
 </head>
 <body>
