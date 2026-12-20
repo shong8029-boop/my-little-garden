@@ -2998,6 +2998,35 @@ header.top{
   top:auto!important;
   z-index:auto!important;
 }
+
+/* Compact life play: keep reading controls visible and reserve room for choices. */
+#lifeModal .lifeSpeakerLine{flex-wrap:wrap!important}
+#lifeModal .lifeSpeakerTools{display:flex!important;flex-wrap:wrap!important;flex:0 1 auto!important;max-width:100%!important}
+#lifeModal #lifeTextSizeToggle{width:auto!important;min-width:44px!important;border-radius:12px!important;padding:5px 8px!important;font-size:14px!important}
+#lifeModal #lifeSpeak{display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center;width:auto!important;min-width:44px!important;flex:0 0 auto!important;border-radius:12px!important;padding:5px 10px!important;font-size:15px!important}
+@media(max-width:760px){
+ #lifeIntroModal .lifeIntroCard{padding:12px!important}
+ #lifeIntroModal .lifeIntroArt{width:64px!important;min-width:64px!important}
+ #lifeIntroModal .lifeIntroArt .treeArt{max-height:70px!important}
+ #lifeIntroModal .lifeIntroStory{margin-top:8px!important;padding:9px!important;line-height:1.45!important}
+ #lifeIntroModal .lifeIntroNote{margin:7px 0!important}
+ #lifeIntroModal .closeBtn{margin-top:6px!important;padding:9px!important}
+ #lifeModal.modal.show{display:block!important;padding:0!important;overflow:hidden!important}
+ #lifeModal .lifeScene{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;padding:7px 9px!important;display:flex!important;gap:5px!important}
+ #lifeModal .lifeHud{flex:0 0 auto!important;min-height:32px!important;flex-wrap:wrap!important}
+ #lifeModal .lifeSpeechPanel{flex:0 1 auto!important;min-height:0!important;max-height:48dvh!important;margin:0!important;padding:8px 10px!important;overflow:auto!important;width:100%!important}
+ #lifeModal .lifeSpeakerLine{position:sticky!important;top:0!important;z-index:10!important;background:#fffaf0!important;margin:0 0 5px!important;gap:4px!important;min-height:44px!important}
+ #lifeModal .lifeSpeakerName{min-height:28px!important;padding:3px 8px!important}
+ #lifeModal .lifeIntroText{margin:3px 0!important;line-height:1.35!important}
+ #lifeModal .lifeChapterText{margin:3px 0!important;line-height:1.3!important}
+ #lifeModal .lifeStoryText{line-height:1.45!important}
+ #lifeModal .lifeSpeechFoot{margin-top:4px!important;padding-top:4px!important}
+ #lifeModal .lifeCharacterStage,#lifeModal .lifeLog{display:none!important}
+ #lifeModal .lifeChoiceArea{flex:1 1 auto!important;min-height:0!important;width:100%!important;margin:0!important;overflow:auto!important}
+ #lifeModal .lifeChoices{gap:5px!important}
+ #lifeModal .lifeChoices .choice{min-height:44px!important;padding:7px 10px!important;line-height:1.35!important;font-size:16px!important}
+ body.siteLargeText #lifeModal .lifeChoices .choice{font-size:19px!important;min-height:48px!important}
+}
 </style>
 </head>
 <body>
@@ -3149,6 +3178,7 @@ header.top{
       <div class="lifeIntroMeta" id="lifeIntroMeta"></div>
     </div>
   </div>
+  <div class="tabAudio"><button type="button" class="mini tabReadBtn">🔊 읽어주기</button><button type="button" class="mini tabStopBtn">⏹ 멈추기</button></div>
   <div class="lifeIntroStory" id="lifeIntroStory"></div>
   <p class="lifeIntroNote">어떤 선택을 하든 괜찮습니다. 이 삶을 천천히 살아보세요.</p>
   <button class="closeBtn lifeBeginBtn" id="beginLifeBtn">이 인생 살아보기</button>
@@ -3200,7 +3230,7 @@ header.top{
       <span class="lifeSpeakerName" id="lifeTitle"></span>
       <div class="lifeSpeakerTools">
         <button class="lifeTextSizeButton" id="lifeTextSizeToggle" type="button" aria-label="글씨 크게 보기" aria-pressed="false">가+</button>
-        <button class="lifeVoiceButton" id="lifeSpeak" type="button" aria-label="상황과 선택지 읽어주기">🔊</button>
+        <button class="lifeVoiceButton" id="lifeSpeak" type="button" aria-label="상황과 선택지 읽어주기">🔊 읽어주기</button>
       </div>
     </div>
     <div class="lifeIntroText" id="lifeIntro"></div>
@@ -4330,7 +4360,7 @@ function speakText(text,button=null){
   let index=0;
   const speakNext=()=>{
     if(token!==speechRunToken || index>=chunks.length){
-      if(token===speechRunToken && button)button.textContent="🔊";
+      if(token===speechRunToken && button)button.textContent=button.id==="lifeSpeak"?"🔊 읽어주기":"🔊";
       return;
     }
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
@@ -4342,7 +4372,7 @@ function speakText(text,button=null){
     utterance.onend=()=>speakNext();
     utterance.onerror=(event)=>{
       if(token!==speechRunToken)return;
-      if(button)button.textContent="🔊";
+      if(button)button.textContent=button.id==="lifeSpeak"?"🔊 읽어주기":"🔊";
       if(event.error!=="canceled" && event.error!=="interrupted"){
         toast("음성 재생에 실패했어요. 브라우저의 음성 기능을 확인해주세요.");
       }
@@ -4351,7 +4381,7 @@ function speakText(text,button=null){
       synth.resume();
       synth.speak(utterance);
     }catch(error){
-      if(button)button.textContent="🔊";
+      if(button)button.textContent=button.id==="lifeSpeak"?"🔊 읽어주기":"🔊";
       toast("음성 재생을 시작하지 못했어요.");
     }
   };
